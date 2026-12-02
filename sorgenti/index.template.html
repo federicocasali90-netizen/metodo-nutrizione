@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Metodo Nutrizione">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050D0B'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='19' text-anchor='middle' fill='%23B9F27A'%3EN%3C/text%3E%3C/svg%3E">
+__ICONE__
+__SOCIAL__
 <style>
 @font-face{font-family:Manrope;src:url('__MANROPE__') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
 @font-face{font-family:'DM Serif';src:url('__DMSERIF_I__') format('woff2');font-style:italic;font-weight:400;font-display:swap}
@@ -151,6 +151,7 @@ html[data-tone="4"] .bg{background-color:#0C4635}
 .micro span{display:inline-flex;align-items:center;gap:8px}
 .micro svg{width:16px;height:16px;stroke:var(--lime)}
 .hero-fallback{display:none}
+.sub-short{display:none}
 html.no-gl .hero-fallback{display:block;position:absolute;right:4%;top:50%;width:min(36vw,440px);transform:translateY(-50%);filter:drop-shadow(0 0 60px rgb(127 242 198 / 35%))}
 .scroll-cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:1.5px solid var(--line);border-radius:14px;display:none}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--lime);animation:cue 2s var(--ease) infinite}
@@ -343,6 +344,16 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
   .video-inner strong{font-size:1.1rem}
   .site-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
   html.no-gl .hero-fallback{position:absolute;right:auto;left:50%;top:120px;width:52vw;transform:translateX(-50%)}
+  /* hero compatto: il pulsante principale entra nella prima schermata */
+  .hero{padding-block:112px 32px}
+  .hero-copy{margin-top:max(140px,calc(46svh - 112px))}
+  .hero h1{font-size:clamp(2.3rem,10.4vw,2.9rem)}
+  .hero-sub{margin-top:16px;font-size:1.02rem;line-height:1.6}
+  .sub-long{display:none}
+  .sub-short{display:inline}
+  .hero-actions{margin-top:22px;gap:10px}
+  .hero .micro{margin-top:16px}
+  .hero .btn{min-height:54px}
 }
 @media (max-width:999px){
   .hero{align-items:flex-end}
@@ -434,9 +445,9 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
     <div class="container">
       <div class="hero-copy">
         <h1 id="hero-title" aria-label="Un'agenda che non dipende solo dal passaparola."><span aria-hidden="true"><span class="rise"><span style="--i:0">Un'agenda</span></span> <span class="rise"><span style="--i:1">che</span></span> <span class="rise"><span style="--i:2">non</span></span> <span class="rise"><span style="--i:3">dipende</span></span> <span class="rise"><span style="--i:4">solo</span></span> <span class="rise"><span style="--i:5">dal</span></span> <span class="rise"><span class="accent" style="--i:6">passaparola.</span></span></span></h1>
-        <p class="hero-sub fade-in" style="--d:700ms">Profilo, contenuti, campagne Meta e percorso di contatto, collegati in un unico sistema e costruiti nel rispetto della comunicazione sanitaria. Chi ti scopre online capisce chi sei, cosa proponi e come prenotare.</p>
+        <p class="hero-sub fade-in" style="--d:700ms"><span class="sub-long">Profilo, contenuti, campagne Meta e percorso di contatto, collegati in un unico sistema e costruiti nel rispetto della comunicazione sanitaria. Chi ti scopre online capisce chi sei, cosa proponi e come prenotare.</span><span class="sub-short">Profilo, contenuti e campagne Meta in un unico sistema, nel rispetto della comunicazione sanitaria.</span></p>
         <div class="hero-actions fade-in" style="--d:850ms">
-          <a class="btn" href="#analisi">Richiedi l'analisi gratuita del profilo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="#analisi"><span>Richiedi l'analisi gratuita<span class="sub-long"> del profilo</span></span> <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#analisi-gratuita">Cosa ricevi <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
         <p class="micro fade-in" style="--d:1000ms">
@@ -465,9 +476,10 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
   </div></div>
 
   <!-- VIDEO -->
-  <section id="video" class="section container" data-pose="video" data-tone="1" aria-labelledby="video-heading">
+  <!-- Nascosta finché non c'è il video: togli "hidden" quando lo inserisci al posto di .video-inner -->
+  <section id="video" class="section container" data-pose="video" data-tone="1" aria-labelledby="video-heading" hidden>
     <div class="head center reveal">
-      <p class="kicker">In 90 secondi</p>
+      <p class="kicker">In 2 minuti</p>
       <h2 id="video-heading">Chi siamo e come lavoriamo, <span class="accent">prima di ogni richiesta.</span></h2>
       <p>Guarda come lavoriamo e cosa succede dopo il primo contatto, così sai esattamente con chi stai parlando.</p>
     </div>
@@ -475,7 +487,7 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
       <div class="video-inner" role="img" aria-label="Segnaposto: video di presentazione da inserire">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <strong>Video di presentazione</strong>
-        <span>60–90 secondi · da inserire</span>
+        <span>Circa 2 minuti · da inserire</span>
       </div>
       <span class="ph-badge">Segnaposto · da completare</span>
     </div>
@@ -612,7 +624,7 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
       </div>
       <div class="faq reveal">
         <details class="glass" name="faq"><summary>L'analisi è davvero gratuita?<span class="plus" aria-hidden="true"></span></summary><p>Sì. Non ti chiediamo pagamenti né impegni. Ricevi i 3 interventi prioritari per il tuo profilo e puoi applicarli anche da solo. Se vuoi proseguire con noi ti mandiamo una proposta, altrimenti finisce lì.</p></details>
-        <details class="glass" name="faq"><summary>Cosa fate con i miei dati?<span class="plus" aria-hidden="true"></span></summary><p>Li usiamo solo per preparare l'analisi e ricontattarti. Non li cediamo a terzi e non ti iscriviamo a newsletter. Nel modulo non inserire dati dei tuoi pazienti.</p></details>
+        <details class="glass" name="faq"><summary>Cosa fate con i miei dati?<span class="plus" aria-hidden="true"></span></summary><p>Li usiamo solo per preparare l'analisi e ricontattarti su WhatsApp. Non li cediamo a terzi e non ti iscriviamo a newsletter. Nel modulo non inserire dati dei tuoi pazienti.</p></details>
         <details class="glass" name="faq"><summary>Quanto costa lavorare con voi?<span class="plus" aria-hidden="true"></span></summary><p>Dipende dalle attività che servono davvero al tuo studio. Dopo l'analisi ricevi una proposta scritta con attività, costi e tempi, senza sorprese.</p></details>
         <details class="glass" name="faq"><summary>Vi occupate solo dei social?<span class="plus" aria-hidden="true"></span></summary><p>No. I social sono una parte del lavoro: li colleghiamo a posizionamento, offerta, campagne Meta, landing e gestione delle richieste, in base alle priorità del tuo studio. Le campagne arrivano dopo aver sistemato profilo e percorso di contatto, così il budget non si disperde.</p></details>
         <details class="glass" name="faq"><summary>Devo già avere molti pazienti o follower?<span class="plus" aria-hidden="true"></span></summary><p>No. Lavoriamo sia con chi sta avviando l'attività sia con chi vuole crescere. L'analisi serve proprio a capire da dove partire nella tua situazione.</p></details>
@@ -628,14 +640,14 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
       <div class="reveal">
         <p class="kicker">Il prossimo passo</p>
         <h2 id="contact-heading">Inizia dall'analisi. <span class="accent">È gratuita.</span></h2>
-        <p class="lead">Lasciaci i tuoi contatti e il profilo Instagram: ci servono solo per preparare l'analisi e scriverti.</p>
+        <p class="lead">Lasciaci il tuo WhatsApp e il profilo Instagram: ci servono solo per preparare l'analisi e scriverti.</p>
         <p class="after-title" id="after-title">Cosa succede dopo che invii il modulo</p>
         <ol class="after" aria-labelledby="after-title">
           <li><b>1</b><div><strong>Riceviamo la tua richiesta</strong><span>Solo i dati che inserisci, nessun pagamento.</span></div></li>
           <li><b>2</b><div><strong>Ti scriviamo su WhatsApp entro 48 ore lavorative</strong><span>Per fissare la videochiamata o concordare l'invio per iscritto.</span></div></li>
           <li><b>3</b><div><strong>Ricevi l'analisi e decidi tu</strong><span>Profilo, percorso di contatto e 3 interventi prioritari. Nessun obbligo di proseguire.</span></div></li>
         </ol>
-        <p class="direct">Preferisci scriverci direttamente? <a href="mailto:metodonutrizioneagency@gmail.com">metodonutrizioneagency@gmail.com</a></p>
+        <p class="direct">Per altre domande: <a href="mailto:metodonutrizioneagency@gmail.com">metodonutrizioneagency@gmail.com</a></p>
       </div>
 
       <div class="form-card glass reveal">
@@ -644,15 +656,14 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
         <p class="form-sub">Bastano 2 minuti. I campi con * sono obbligatori.</p>
         <form id="analysis-form" action="https://formsubmit.co/metodonutrizioneagency@gmail.com" method="POST">
           <fieldset id="request-fields" disabled>
-          <div class="field"><label for="name">Nome e cognome <span>*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Come ti chiami?"></div>
-          <div class="field-row"><div class="field"><label for="phone">WhatsApp <span>*</span></label><input id="phone" name="whatsapp" type="tel" autocomplete="tel" required maxlength="35" placeholder="+39 333 123 4567"></div><div class="field"><label for="email">Email <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nome@esempio.it"></div></div>
+          <div class="field-row"><div class="field"><label for="name">Nome e cognome <span>*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Come ti chiami?"></div><div class="field"><label for="phone">WhatsApp <span>*</span></label><input id="phone" name="whatsapp" type="tel" autocomplete="tel" required maxlength="35" placeholder="+39 333 123 4567" aria-describedby="phone-hint"><span class="hint" id="phone-hint">Ti scriviamo qui per l'analisi.</span></div></div>
           <div class="field-row"><div class="field"><label for="instagram">Profilo Instagram <span>*</span></label><input id="instagram" name="instagram" required maxlength="120" placeholder="@tuoprofilo" autocapitalize="none" spellcheck="false" aria-describedby="instagram-hint"><span class="hint" id="instagram-hint">Ci serve per preparare l'analisi.</span></div><div class="field"><label for="work-mode">Come lavori?</label><select id="work-mode" name="modalita"><option value="">Seleziona</option><option>In studio</option><option>Online</option><option>In studio e online</option><option>Sto iniziando</option></select></div></div>
           <div class="field"><label for="goal">Vuoi aggiungere qualcosa? <span class="optional">facoltativo</span></label><textarea id="goal" name="note" maxlength="1200" rows="3" placeholder="Per esempio: cosa vorresti migliorare o il tuo obiettivo principale." aria-describedby="goal-hint"></textarea><span class="hint" id="goal-hint">Non inserire dati dei pazienti.</span></div>
           <label class="consent"><input type="checkbox" name="consenso_privacy" value="Sì" required><span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato/a. <span class="req">*</span></span></label>
           <input type="hidden" name="_subject" value="Nuova richiesta di analisi gratuita — Metodo Nutrizione">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://metodo-nutrizione-studio.sweetbags97.chatgpt.site/grazie.html">
-          <input type="hidden" name="_url" value="https://metodo-nutrizione-studio.sweetbags97.chatgpt.site/">
+          <input type="hidden" name="_next" value="">
+          <input type="hidden" name="_url" value="">
           <input type="hidden" name="_captcha" value="false">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
           <button class="btn btn-block form-submit" type="submit"><span class="label">Richiedi l'analisi gratuita</span> <span class="arrow" aria-hidden="true">→</span></button>
@@ -662,7 +673,7 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>I tuoi dati restano a noi: niente spam né newsletter</li>
           </ul>
           </fieldset>
-          <noscript><p>Per usare il modulo, attiva JavaScript oppure <a href="mailto:metodonutrizioneagency@gmail.com">scrivici direttamente via email</a>.</p></noscript>
+          <noscript><p>Per usare il modulo attiva JavaScript.</p></noscript>
         </form>
       </div>
     </div>
@@ -682,10 +693,12 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Metodo Nutrizione · P.IVA 17720281009</span>
       <span>Marketing per nutrizionisti e biologi nutrizionisti.</span>
-      <span class="footer-links"><a href="privacy.html">Privacy</a><a href="mailto:metodonutrizioneagency@gmail.com">Contatti ↗</a></span>
+      <span class="footer-links"><a href="privacy.html">Privacy</a><button type="button" class="cookie-prefs" hidden>Preferenze cookie</button><a href="mailto:metodonutrizioneagency@gmail.com">Contatti ↗</a></span>
     </div>
   </div>
 </footer>
+
+__CONSENSO__
 
 <script>
 /* ===== Interfaccia: menu, comparsa, form, CTA mobile, tilt ===== */
@@ -899,14 +912,14 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
     footer:   { x: 0,    y: 0.9,  z: -2,   s: 0.9,  ry: 0,     ex: 0,    o: .8 }
   };
   const M = {
-    hero:     { x: 0, y: 1.25, z: 0, s: 0.62, ry: -0.3, ex: 0, o: 1 },
+    hero:     { x: 0, y: 1.35, z: 0, s: 0.56, ry: -0.3, ex: 0, o: 1 },
     about:    { x: 0, y: 0, z: -2, s: 0.9, ry: 0.3, ex: 0, o: .35 },
     footer:   { x: 0, y: 0.6, z: -2, s: 0.7, ry: 0, ex: 0, o: .5 },
     _default: { x: 0, y: 0, z: -6, s: 1.2, ry: 0.4, ex: 0.4, o: .22 }
   };
   const poseFor = name => innerWidth < 1000 ? (M[name] || Object.assign({}, M._default, { ry: (D[name] || D.hero).ry, ex: (D[name] || D.hero).ex })) : (D[name] || D.hero);
 
-  const posed = [...document.querySelectorAll('[data-pose]')];
+  const posed = [...document.querySelectorAll('[data-pose]')].filter(el => !el.closest('[hidden]'));
   let target = poseFor('hero');
   let heroLock = false, liftCur = 0;
   const cur = Object.assign({}, target);

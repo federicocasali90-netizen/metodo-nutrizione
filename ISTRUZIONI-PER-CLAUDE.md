@@ -14,45 +14,46 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 
 - **Stile:** tema scuro (#050D0B) con smeraldo (#0E8F6A), menta (#7FF2C6) e lime (#D8F46A). Font Manrope, più DM Serif corsivo per le parole in evidenza nei titoli.
 - **Logo 3D:** il logo vero (una N fatta di 4 foglie, vettorializzato dal JPEG originale) è estruso in WebGL con three.js r160 incorporato. Cambia posizione per sezione tramite gli attributi `data-pose` (pose desktop nell'oggetto `D`, mobile nell'oggetto `M`). Sotto i 1000 px, nell'hero, scorre insieme al testo.
-- **Ordine delle sezioni (non cambiarlo):** hero, fascia garanzie, video, problemi, cosa facciamo, come funziona, analisi gratuita, per chi è, testimonianza, chi c'è dietro, FAQ, modulo, footer.
+- **Hero su telefono:** compatto (sottotitolo breve `.sub-short`, logo 3D più piccolo) perché il pulsante principale si veda nella prima schermata, anche a 375×667.
+- **Ordine delle sezioni (non cambiarlo):** hero, fascia garanzie, video (ora nascosta con `hidden` finché non c'è il video), problemi, cosa facciamo, come funziona, analisi gratuita, per chi è, testimonianza, chi c'è dietro, FAQ, modulo, footer.
 - **Barra di navigazione:**
   - desktop: tutto su una riga;
   - sotto i 1100 px: etichette brevi (Servizi · Metodo · Analisi · FAQ);
   - telefono: logo centrato sopra e i 4 link sotto, senza hamburger.
 - **Accessibilità e movimento:** con `prefers-reduced-motion` le animazioni sono disattivate. Senza WebGL compare il logo SVG piatto.
 
-## Il modulo: NON modificarne il funzionamento
+## Il modulo: NON modificarne il funzionamento senza che Gabriele lo chieda
 
 - Invio con **FormSubmit**: `action="https://formsubmit.co/metodonutrizioneagency@gmail.com" method="POST"`.
 - Campi:
-  - `name`, `whatsapp`, `email`, `instagram`, `modalita`, `note`, `consenso_privacy`;
+  - `name`, `whatsapp`, `instagram`, `modalita`, `note`, `consenso_privacy`;
+  - niente campo email, per scelta di Gabriele: il contatto avviene solo su WhatsApp. L'email dell'agenzia resta visibile nella pagina solo come recapito.
   - nascosti: `_subject`, `_template`, `_next`, `_url`, `_captcha`;
   - antispam: `_honey`.
 - La validazione JS controlla nome, WhatsApp (almeno 8 cifre) e Instagram (almeno 2 caratteri).
-- `_next` e `_url` vengono impostati via JS su `location.origin`, quindi il redirect va a `/grazie.html` su qualsiasi dominio, senza modifiche.
+- `_next` e `_url` sono vuoti nell'HTML e vengono impostati via JS su `location.origin`, quindi il redirect va a `/grazie.html` su qualsiasi dominio, senza modifiche.
 - Non deve mai aprire il client di posta del visitatore.
 - **Primo invio:** FormSubmit manda un'email di attivazione a metodonutrizioneagency@gmail.com. Va cliccata una volta, altrimenti le richieste non arrivano. Dopo la pubblicazione, fai subito un invio di prova.
+- **Dopo l'attivazione:** FormSubmit fornisce un codice alias. Sostituisci l'email nell'`action` con `https://formsubmit.co/<alias>`, così l'indirizzo non è leggibile dai bot.
+
+## Pixel di Meta e cookie
+
+- In `sorgenti/build.py` ci sono due impostazioni: `META_PIXEL_ID` e `SITE_URL`.
+- Con `META_PIXEL_ID` impostato, il build inserisce in tutte e tre le pagine il banner cookie e il Pixel (`sorgenti/parti/consenso.html`). Senza ID non viene inserito nulla.
+- Il Pixel si carica solo dopo "Accetta"; "Rifiuta" e la X non installano nulla. La scelta resta salvata per 6 mesi (`localStorage`, chiave `mn-consenso`) e si cambia dal pulsante "Preferenze cookie" nel footer e nella privacy.
+- Eventi: `PageView` su tutte le pagine; `Lead` su `grazie.html`, una sola volta per sessione.
+- La privacy (sezioni 2, 3, 5, 6, 7 e 8) descrive già il Pixel. Se cambi strumenti di tracciamento, aggiornala.
 
 ## Come si modifica
 
 1. Modifica solo i file in `sorgenti/*.template.html`. I file in `sito/` vengono generati.
-2. Esegui `python3 sorgenti/build.py`. Il build sostituisce nei template i segnaposto `__MANROPE__`, `__DMSERIF_I__`, `__LOGO_PATHS__`, `__LEAVES__` e `__THREE__` con i file in `sorgenti/asset/`.
+2. Esegui `python3 sorgenti/build.py`. Il build sostituisce nei template i segnaposto `__MANROPE__`, `__DMSERIF_I__`, `__LOGO_PATHS__`, `__LEAVES__` e `__THREE__` con i file in `sorgenti/asset/`, e `__ICONE__`, `__SOCIAL__` e `__CONSENSO__` in base alle impostazioni. Genera anche `sito/favicon.svg` dal logo e copia icone e immagine di anteprima (`og-image.jpg`, 1200×630).
 3. Controlla la pagina in un server locale, per esempio `python3 -m http.server` dentro `sito/`, a 375 px e su desktop.
 
 ## Prima pubblicazione: GitHub + Netlify
 
-1. Nella cartella principale:
-   ```bash
-   git init && git add . && git commit -m "Landing Metodo Nutrizione"
-   ```
-2. Crea il repository, **privato** consigliato, e fai il push. Con GitHub CLI:
-   ```bash
-   gh repo create metodo-nutrizione-landing --private --source=. --push
-   ```
-   Senza GitHub CLI: crea un repository vuoto su github.com, poi
-   ```bash
-   git remote add origin <url> && git push -u origin main
-   ```
+1. Il codice è su GitHub: `federicocasali90-netizen/metodo-nutrizione`, ramo `main`.
+2. Ogni push su `main` ripubblica il sito, una volta collegato Netlify.
 3. Su Netlify: **Add new site → Import an existing project → GitHub** e scegli il repository. Lascia vuoto il comando di build; la cartella `sito` è già impostata in `netlify.toml`.
 4. Dopo il deploy, apri il sito pubblicato e fai un invio di prova del modulo. Conferma poi l'email di attivazione di FormSubmit.
 
@@ -61,7 +62,9 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 - [x] **Testimonianza di Giulia Giari** (@giuliagiari_nutrizione, nutrizionista a Roma): approvata. Non aggiungere numeri o risultati e non usare la sua foto senza il suo permesso (ora c'è l'avatar "GG").
 - [ ] **Video di presentazione:** al momento è un segnaposto. Lo script è in `documenti/script-vsl.md`. Gabriele manderà il video quando è pronto: va inserito al posto del blocco `.video-inner`, con un `<iframe>` o un `<video>`.
 - [x] **Privacy:** sede inserita (Via Portuense 447, Roma). La bozza va comunque fatta rivedere a un consulente.
-- [ ] **og:image:** manca un'immagine di anteprima per la condivisione social; se si aggiunge, va anche il tag `og:url` con il dominio definitivo.
+- [ ] **Pixel di Meta:** manca l'ID. Inseriscilo in `META_PIXEL_ID` e rilancia il build.
+- [ ] **Anteprima social:** l'immagine c'è (`sorgenti/asset/og-image.jpg`). Va impostato `SITE_URL` con l'indirizzo definitivo (prima quello di Netlify, poi il dominio) e rilanciato il build.
+- [ ] **Alias FormSubmit** da inserire dopo l'attivazione (vedi sopra).
 - [ ] **Dominio personalizzato**, previsto più avanti: si imposta su Netlify e il modulo funziona già.
 
 ## Regole da rispettare

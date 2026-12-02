@@ -9,13 +9,15 @@ metodo-nutrizione/
 ├── sito/                 ← le pagine pubblicate da Netlify (generate, non modificarle a mano)
 │   ├── index.html        landing (CSS, JS, font, logo 3D e three.js incorporati)
 │   ├── privacy.html      informativa privacy
-│   └── grazie.html       pagina mostrata dopo l'invio del modulo
+│   ├── grazie.html       pagina mostrata dopo l'invio del modulo
+│   └── favicon, icone, og-image.jpg
 ├── sorgenti/             ← qui si fanno le modifiche
 │   ├── index.template.html
 │   ├── privacy.template.html
 │   ├── grazie.template.html
-│   ├── build.py          genera le pagine in sito/
-│   └── asset/            font, logo vettoriale, forme 3D, three.js, logo originale
+│   ├── build.py          genera le pagine in sito/ (impostazioni: META_PIXEL_ID, SITE_URL)
+│   ├── parti/            banner cookie + Pixel di Meta
+│   └── asset/            font, logo, forme 3D, three.js, icone, immagine di anteprima
 ├── documenti/
 │   └── script-vsl.md     script del video di presentazione
 ├── netlify.toml          Netlify pubblica la cartella sito/, senza comando di build
