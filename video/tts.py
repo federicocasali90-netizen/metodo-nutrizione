@@ -7,10 +7,12 @@ Quando c'è la voce vera, cues.json va rifatto sui tempi della registrazione.
 """
 import json
 import sys
+import unicodedata
 import wave
 from pathlib import Path
 
 import numpy as np
+import torch
 from TTS.api import TTS
 
 HERE = Path(__file__).resolve().parent
@@ -18,13 +20,20 @@ model_dir, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 
 LEAD_IN = 1.2      # secondi di grafica prima della prima frase
-GAP_SENT = 0.30    # pausa tra frasi
-GAP_SEG = 0.65     # pausa tra segmenti
+GAP_SENT = 0.25    # pausa tra frasi
+GAP_SEG = 0.55     # pausa tra segmenti
+SPEED = 0.72       # length_scale del modello: sotto 1 parla più veloce
 TAIL = 3.2         # chiusura dopo l'ultima frase
 
 script = json.loads((HERE / "script.json").read_text(encoding="utf-8"))
 tts = TTS(model_path=str(model_dir / "model_file.pth"), config_path=str(model_dir / "config.json"), progress_bar=False)
 sr = tts.synthesizer.output_sample_rate
+tts.synthesizer.tts_model.length_scale = SPEED
+
+def ascii_it(s):
+    """Il modello conosce solo lettere senza accento: è -> e, perché -> perche."""
+    s = s.replace("…", ",").replace("’", "'")
+    return "".join(ch for ch in unicodedata.normalize("NFD", s) if not unicodedata.combining(ch))
 
 def trim(x, thr=0.012, pad=0.04):
     idx = np.where(np.abs(x) > thr)[0]
@@ -40,7 +49,8 @@ for si, seg in enumerate(script["segments"]):
     for k, s in enumerate(seg["sentences"]):
         if k:
             chunks.append(np.zeros(int(GAP_SENT * sr), dtype=np.float32)); t += GAP_SENT
-        wav = trim(np.asarray(tts.tts(s.get("say", s["text"])), dtype=np.float32))
+        torch.manual_seed(7)
+        wav = trim(np.asarray(tts.tts(ascii_it(s.get("say", s["text"]))), dtype=np.float32))
         dur = len(wav) / sr
         cues.append({"seg": seg["id"], "i": k, "text": s["text"], "start": round(t, 3), "end": round(t + dur, 3)})
         chunks.append(wav); t += dur

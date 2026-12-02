@@ -457,7 +457,7 @@ window.seek = function (t) {
   bars.forEach((b, k) => { b.style.transform = `scaleY(${E.out(prog(t, ba + k * .08, .7)).toFixed(3)})`; });
 
   /* like */
-  const la = T('riconoscimento.1~raccolgono');
+  const la = T('riconoscimento.1~raccogli');
   document.getElementById('likes').textContent = Math.round(312 * E.out(prog(t, la, 2.2)));
   hearts.forEach(h => { const p = prog(t, la + h.d, 1.8); h.s.style.opacity = (p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0).toFixed(3); h.s.style.transform = `translate(${h.x + Math.sin(p * 6) * h.sw}px,${640 - p * 520}px) scale(${.6 + p * .5})`; });
 
