@@ -58,11 +58,11 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 
 ## Cose ancora da fare
 
-- [ ] **Testimonianza di Giulia Giari** (@giuliagiari_nutrizione, nutrizionista a Roma): il testo l'ha scritto Claude su richiesta di Gabriele. **Va approvato da Giulia, meglio per iscritto, prima di andare online.** Non aggiungere numeri o risultati inventati e non usare la sua foto senza il suo permesso (ora c'è l'avatar "GG").
-- [ ] **Video di presentazione:** al momento è un segnaposto. Lo script è in `documenti/script-vsl.md`. Quando c'è il video, sostituisci il blocco `.video-inner` con un `<iframe>` o un `<video>`.
-- [ ] **Privacy:** manca l'indirizzo della sede (segnaposto `.ph` in `privacy.template.html`). La bozza va fatta rivedere a un consulente.
+- [x] **Testimonianza di Giulia Giari** (@giuliagiari_nutrizione, nutrizionista a Roma): approvata. Non aggiungere numeri o risultati e non usare la sua foto senza il suo permesso (ora c'è l'avatar "GG").
+- [ ] **Video di presentazione:** al momento è un segnaposto. Lo script è in `documenti/script-vsl.md`. Gabriele manderà il video quando è pronto: va inserito al posto del blocco `.video-inner`, con un `<iframe>` o un `<video>`.
+- [x] **Privacy:** sede inserita (Via Portuense 447, Roma). La bozza va comunque fatta rivedere a un consulente.
 - [ ] **og:image:** manca un'immagine di anteprima per la condivisione social; se si aggiunge, va anche il tag `og:url` con il dominio definitivo.
-- [ ] **Dominio personalizzato**, se previsto: si imposta su Netlify e il modulo funziona già.
+- [ ] **Dominio personalizzato**, previsto più avanti: si imposta su Netlify e il modulo funziona già.
 
 ## Regole da rispettare
 
