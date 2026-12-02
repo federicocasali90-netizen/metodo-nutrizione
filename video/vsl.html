@@ -134,7 +134,7 @@ p,h1,h2,h3{margin:0}
 .cta{left:0;right:0;top:620px;text-align:center}
 .cta a{display:inline-flex;align-items:center;gap:24px;padding:30px 34px 30px 52px;border-radius:999px;font-size:44px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:0 20px 60px -14px rgb(185 242 122 / 65%)}
 .cta a i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#06130F;color:#D8F46A;font-style:normal;font-size:34px}
-.notif{left:1300px;top:120px;width:520px;padding:26px 30px;border-radius:30px;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center}
+.notif{left:1380px;top:36px;width:480px;padding:26px 30px;border-radius:30px;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center}
 .notif .wa{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#25D366}
 .notif .wa svg{width:36px;height:36px;fill:#fff}
 .notif strong{display:block;font-size:26px;font-weight:800}
@@ -293,7 +293,7 @@ p,h1,h2,h3{margin:0}
     <div class="abs cta" data-at="invito.1~compila" data-anim="pop"><a class="grad-btn">Compila il modulo qui sotto <i id="arrow">↓</i></a></div>
     <div class="abs notif glass" data-at="invito.1~whatsapp" data-anim="left">
       <span class="wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></span>
-      <div><strong>Metodo Nutrizione</strong><span>Ciao! Abbiamo ricevuto la tua richiesta: ecco quando possiamo sentirci…</span></div>
+      <div><strong>Metodo Nutrizione</strong><span>Ciao! Abbiamo ricevuto la tua richiesta.</span></div>
     </div>
   </section>
 
@@ -318,6 +318,7 @@ const E = {
   back: x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 };
 const prog = (t, a, d) => clamp((t - a) / d);
+const ANTICIPO = 0.25; /* le grafiche agganciate a una parola entrano un attimo prima che venga detta */
 
 /* ---- tempi: "seg.i", "seg.i~parola", "seg.i@0.5", "seg.i+0.3", "seg.i-0.3", numeri assoluti ---- */
 const cueOf = (seg, i) => CUES.cues.find(c => c.seg === seg && c.i === i);
@@ -336,7 +337,7 @@ function T(expr) {
     const c = cueOf(seg, +i); if (!c) throw new Error('cue mancante: ' + expr);
     t = c.start;
     const dur = c.end - c.start;
-    if (word) { const idx = c.text.toLowerCase().indexOf(word.toLowerCase()); if (idx < 0) throw new Error('parola non trovata: ' + expr); t += dur * idx / c.text.length; }
+    if (word) { const idx = c.text.toLowerCase().indexOf(word.toLowerCase()); if (idx < 0) throw new Error('parola non trovata: ' + expr); t += dur * idx / c.text.length - ANTICIPO; }
     if (frac) t += dur * parseFloat(frac);
   }
   if (sign) t += (sign === '+' ? 1 : -1) * parseFloat(off);
