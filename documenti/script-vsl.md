@@ -1,88 +1,73 @@
-# VSL Metodo Nutrizione · Script
+# VSL Metodo Nutrizione · Script 90 secondi
 
-**Durata:** circa 2 minuti (circa 290 parole parlate)
-**Chi parla:** Gabriele, in camera, inquadratura a mezzo busto, sguardo in macchina
-**Tono:** da collega a collega, calmo e sicuro, senza enfasi da venditore
-**Sottotitoli:** sempre presenti (molti guardano senza audio)
-
----
-
-## 1. Gancio (0:00 – 0:10)
-
-> Se sei nutrizionista e la tua agenda dipende ancora dal passaparola, i prossimi due minuti ti servono. Non ti venderò nulla in questo video.
-
-*Testo a schermo:* **La tua agenda dipende dal passaparola?**
-*Regia:* parti già dentro la frase, niente intro, niente logo animato.
+**Durata:** circa 90 secondi (189 parole)
+**Chi parla:** Metodo Nutrizione, al plurale ("noi"). Voce fuori campo: nessuno deve comparire in camera, le immagini sono grafiche animate.
+**Tono:** da colleghi a collega, calmo e sicuro, senza enfasi da venditore
+**Sottotitoli:** sempre presenti, già impressi nel video
+**Fonte per il video:** `video/script.json`. Se cambi una frase qui, cambiala anche lì.
 
 ---
 
-## 2. Riconoscimento (0:10 – 0:35)
+## 1. Gancio
 
-> Ci sono mesi in cui l'agenda è piena e mesi in cui non lo è, e non è chiaro perché.
-> Pubblichi con costanza, i contenuti sono fatti bene, ma raccolgono like, spesso dai colleghi, e quasi mai un messaggio per prenotare.
-> E chi arriva spesso fa una prima visita… e poi sparisce.
+> Se sei nutrizionista e la tua agenda dipende ancora dal passaparola, questi novanta secondi sono per te.
 
-*Testo a schermo:* tre righe che compaiono una alla volta, in sincrono con la voce:
-**Agenda irregolare · Contenuti che non portano richieste · Visite che restano singole**
+*A schermo:* il logo si compone, poi **La tua agenda dipende ancora dal passaparola?**
 
----
+## 2. Riconoscimento
 
-## 3. La vera causa (0:35 – 0:55)
+> Mesi pieni, mesi vuoti, e non è chiaro perché.
+> Pubblichi con costanza, raccogli like, spesso dai colleghi, ma quasi mai un messaggio per prenotare.
+> E chi arriva, spesso fa una prima visita… e poi sparisce.
 
-> Il problema quasi mai è la tua competenza. È che chi ti trova online decide in pochi secondi, e in quei secondi il tuo profilo non gli dice chiaramente chi sei, per chi lavori e come si prenota.
-> Profilo, contenuti e richieste vanno ognuno per conto suo. Nessuno li ha collegati.
+*A schermo:* **Agenda irregolare · Contenuti che non portano richieste · Visite che restano singole**, ognuna con la sua scena (prenotazioni per mese, "Mi piace" senza messaggi, agenda con i controlli vuoti).
 
-*Regia:* B-roll con lo scroll di un profilo generico e sfocato (mai quello di una persona reale senza permesso).
+## 3. La vera causa
 
----
+> Il problema non è la tua competenza.
+> Chi ti trova online decide in pochi secondi, e il tuo profilo non dice chiaramente chi sei, per chi lavori e come si prenota.
 
-## 4. Cosa facciamo (0:55 – 1:20)
+*A schermo:* conto alla rovescia di 3 secondi, profilo generico sfocato, **Chi sei? · Per chi lavori? · Come si prenota?**
 
-> Io sono Gabriele, e con Metodo Nutrizione lavoro solo con nutrizionisti e biologi nutrizionisti.
-> Mettiamo in fila quattro cose: un posizionamento chiaro, un profilo che spiega i tuoi percorsi, contenuti pensati per chi deve sceglierti, e un percorso semplice dal primo messaggio alla prenotazione. Quando serve, aggiungiamo le campagne Meta.
-> Tutto nel rispetto della comunicazione sanitaria: niente promesse di risultati, niente prima e dopo.
+## 4. Cosa facciamo
 
-*Testo a schermo:* **Posizionamento → Profilo → Contenuti → Percorso di contatto**
-*Regia:* le quattro parole si accendono in sequenza, nei colori del sito (smeraldo e lime).
+> Noi di Metodo Nutrizione lavoriamo solo con nutrizionisti e biologi nutrizionisti.
+> Colleghiamo quattro cose: posizionamento, profilo, contenuti e percorso di contatto, fino alla prenotazione.
+> Quando serve, aggiungiamo le campagne Meta.
+> Sempre nel rispetto della comunicazione sanitaria: niente promesse di risultati.
 
----
+*A schermo:* marchio Metodo Nutrizione, poi **Posizionamento → Profilo → Contenuti → Percorso di contatto → Prenotazione**.
 
-## 5. Prova (1:20 – 1:35)
+## 5. Prova
 
-> Come ha fatto Giulia, nutrizionista a Roma: abbiamo messo ordine nel profilo e nel modo in cui presenta i suoi percorsi.
+> Come con Giulia, nutrizionista a Roma: abbiamo messo ordine nel suo profilo e nei suoi percorsi.
 
-*Regia:* 3–4 secondi del profilo di Giulia, o meglio una sua clip.
-⚠️ **Usa questa parte solo dopo la sua approvazione scritta.** Se non l'hai, taglia il blocco: il video funziona anche senza.
+*A schermo:* estratto della testimonianza approvata di Giulia Giari.
 
----
+## 6. L'offerta
 
-## 6. L'offerta (1:35 – 1:50)
+> Per questo partiamo da un'analisi gratuita del tuo profilo.
+> Cosa vede un paziente nei primi secondi, dove si perde chi vorrebbe prenotare, e tre interventi prioritari, applicabili anche senza di noi.
 
-> Per questo partiamo sempre da un'analisi gratuita del tuo profilo.
-> Ricevi tre cose: cosa vede un potenziale paziente nei primi secondi, dove si perde chi vorrebbe prenotare, e i tre interventi prioritari, che puoi applicare anche senza di noi.
+*A schermo:* le 3 cose che ricevi.
 
-*Testo a schermo:* **Analisi gratuita · 3 interventi prioritari**
+## 7. Invito all'azione
 
----
+> Nessun pagamento, nessun impegno.
+> Compila il modulo qui sotto: ti scriviamo su WhatsApp entro 48 ore lavorative.
 
-## 7. Zero rischio + invito all'azione (1:50 – 2:05)
-
-> Non ti chiediamo pagamenti né impegni. Compili il modulo qui sotto, ti scriviamo su WhatsApp entro 48 ore lavorative, e poi decidi tu.
-> Se non siamo la soluzione giusta per te, te lo diciamo.
-> Il modulo è qui sotto.
-
-*Testo a schermo:* **Gratuita · Senza impegno · Risposta in 48 ore** e una freccia verso il basso.
-*Regia:* indica con la mano verso il basso sull'ultima frase, poi stacco netto su sfondo scuro con il logo 3D.
+*A schermo:* **Gratuita · Senza impegno · Risposta in 48 ore**, notifica WhatsApp, pulsante **Compila il modulo qui sotto**, chiusura con il logo.
 
 ---
 
-## Consigli di registrazione
+## Come registrare la voce
 
-- **Luce:** finestra davanti o di lato, mai alle spalle. Lo sfondo va bene scuro e ordinato, in linea con il sito.
-- **Audio:** microfono lavalier. L'audio conta più del video.
-- **Prima di girare:** leggi lo script 3 volte ad alta voce e poi parla a parole tue. Non deve sembrare letto.
-- **Riprese:** registra a blocchi (un blocco per sezione) e monta con tagli secchi. Se serve, usa un gobbo dal telefono.
-- **Formati:**
-  - 16:9 per la landing;
-  - una versione 9:16 di 60 secondi per Instagram e per le campagne: blocchi 1, 2, 4, 6 e 7.
-- **Montaggio:** primo frame forte, perché la miniatura del video è proprio quel frame.
+- **Una frase alla volta**, con circa un secondo di silenzio tra una frase e l'altra: servono a ricavare i tempi e risincronizzare grafiche e sottotitoli.
+- **Telefono vicino alla bocca** (una spanna), in una stanza piccola e silenziosa, con tende o divani che assorbono l'eco. Va bene anche il registratore vocale del telefono.
+- Leggi lo script 2 o 3 volte ad alta voce prima di registrare: non deve sembrare letto.
+- Ritmo calmo ma non lento: tutto lo script dovrebbe stare tra 75 e 85 secondi di parlato.
+- La musica si aggiunge dopo, sotto la voce, a volume basso.
+
+## Versione verticale (da fare)
+
+9:16 di circa 60 secondi per Instagram e per le campagne: blocchi 1, 2, 4, 6 e 7.

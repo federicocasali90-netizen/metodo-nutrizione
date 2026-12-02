@@ -4,7 +4,9 @@ Questo file serve a riprendere il lavoro in una nuova sessione. Leggilo tutto pr
 
 ## Cos'è il progetto
 
-Landing page di **Metodo Nutrizione**, l'agenzia di marketing di Gabriele Intoppa (P.IVA 17720281009) che lavora solo con nutrizionisti e biologi nutrizionisti. Obiettivo della pagina: far lasciare a un nutrizionista nome, WhatsApp, email e profilo Instagram per richiedere un'**analisi gratuita del profilo**.
+Landing page di **Metodo Nutrizione** (P.IVA 17720281009), agenzia di marketing che lavora solo con nutrizionisti e biologi nutrizionisti. Obiettivo della pagina: far lasciare a un nutrizionista nome, WhatsApp e profilo Instagram per richiedere un'**analisi gratuita del profilo**.
+
+**Chi parla:** sempre l'azienda, al plurale ("noi di Metodo Nutrizione"), rivolta al nutrizionista. Non presentare il sito o il video come una persona che ha fondato l'agenzia e non nominare i soci: sono più di uno.
 
 Email di contatto (non cambiarla): **metodonutrizioneagency@gmail.com**
 
@@ -22,12 +24,12 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
   - telefono: logo centrato sopra e i 4 link sotto, senza hamburger.
 - **Accessibilità e movimento:** con `prefers-reduced-motion` le animazioni sono disattivate. Senza WebGL compare il logo SVG piatto.
 
-## Il modulo: NON modificarne il funzionamento senza che Gabriele lo chieda
+## Il modulo: NON modificarne il funzionamento senza che il cliente lo chieda
 
 - Invio con **FormSubmit**: `action="https://formsubmit.co/metodonutrizioneagency@gmail.com" method="POST"`.
 - Campi:
   - `name`, `whatsapp`, `instagram`, `modalita`, `note`, `consenso_privacy`;
-  - niente campo email, per scelta di Gabriele: il contatto avviene solo su WhatsApp. L'email dell'agenzia resta visibile nella pagina solo come recapito.
+  - niente campo email, per scelta del cliente: il contatto avviene solo su WhatsApp. L'email dell'agenzia resta visibile nella pagina solo come recapito.
   - nascosti: `_subject`, `_template`, `_next`, `_url`, `_captcha`;
   - antispam: `_honey`.
 - La validazione JS controlla nome, WhatsApp (almeno 8 cifre) e Instagram (almeno 2 caratteri).
@@ -60,7 +62,7 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 ## Cose ancora da fare
 
 - [x] **Testimonianza di Giulia Giari** (@giuliagiari_nutrizione, nutrizionista a Roma): approvata. Non aggiungere numeri o risultati e non usare la sua foto senza il suo permesso (ora c'è l'avatar "GG").
-- [ ] **Video di presentazione:** al momento è un segnaposto. Lo script è in `documenti/script-vsl.md`. Gabriele manderà il video quando è pronto: va inserito al posto del blocco `.video-inner`, con un `<iframe>` o un `<video>`.
+- [ ] **Video di presentazione:** al momento è un segnaposto. La VSL da 90 secondi si genera nella cartella `video/` (vedi `video/README.md`); lo script è anche in `documenti/script-vsl.md`. La voce attuale è provvisoria: il cliente manderà la sua registrazione. Il video finale va inserito al posto del blocco `.video-inner`, con un `<iframe>` o un `<video>`.
 - [x] **Privacy:** sede inserita (Via Portuense 447, Roma). La bozza va comunque fatta rivedere a un consulente.
 - [ ] **Pixel di Meta:** manca l'ID. Inseriscilo in `META_PIXEL_ID` e rilancia il build.
 - [x] **Anteprima social:** attiva con `SITE_URL = "https://metodo-nutrizione.netlify.app"`. Con il dominio personalizzato va aggiornato `SITE_URL` e rilanciato il build.
@@ -71,6 +73,6 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 
 - **Comunicazione sanitaria:** niente promesse di risultati clinici o di peso, niente "garantito", "esplodi", "triplica".
 - **Niente dati inventati:** non inventare testimonianze, numeri, clienti, risultati o recensioni.
-- **Testi:** dare del tu, tono da collega esperto e non da venditore.
+- **Testi:** dare del tu, tono da collega esperto e non da venditore. Si parla come azienda ("noi"), mai in prima persona singolare.
 - **Effetti:** solo su `transform` e `opacity`, rispettando sempre `prefers-reduced-motion`.
 - **Contrasto:** almeno WCAG AA.
