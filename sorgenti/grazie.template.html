@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Richiesta ricevuta · Metodo Nutrizione</title>
+<meta name="description" content="Abbiamo ricevuto la tua richiesta di analisi gratuita del profilo.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050D0B">
+<style>
+@font-face{font-family:Manrope;src:url('__MANROPE__') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:'DM Serif';src:url('__DMSERIF_I__') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+:root{--night:#050D0B;--mint:#7FF2C6;--lime:#D8F46A;--text:#EEF6F1;--muted:#B7C9C0;--line:rgb(238 246 241 / 12%);--glass:rgb(255 255 255 / 5%);--grad:linear-gradient(110deg,#E2F77E 0%,#B9F27A 45%,#7FF2C6 100%)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;font-weight:500;line-height:1.7;-webkit-font-smoothing:antialiased;background:radial-gradient(60vmax 50vmax at 80% -10%,rgb(31 191 138 / 28%),transparent 60%),radial-gradient(50vmax 40vmax at -10% 110%,rgb(216 244 106 / 12%),transparent 60%),var(--night)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.card{width:100%;max-width:620px;padding:40px 24px;border-radius:32px;border:1px solid var(--line);background:var(--glass);text-align:center;box-shadow:0 30px 80px -30px rgb(0 0 0 / 70%)}
+@supports (backdrop-filter:blur(1px)){.card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}}
+.logo{width:64px;height:66px;margin:0 auto 26px;filter:drop-shadow(0 0 24px rgb(127 242 198 / 45%));animation:pop 1s cubic-bezier(.2,.75,.15,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+h1{margin:0;font-size:clamp(2rem,7vw,2.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+h1 span{font-family:'DM Serif',Georgia,serif;font-style:italic;font-weight:400;background:linear-gradient(95deg,#7FF2C6,#D8F46A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:16px auto 0;max-width:46ch;color:var(--muted)}
+ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px;text-align:left}
+li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgb(255 255 255 / 3%)}
+li b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#06130F;font-weight:800}
+li strong{display:block;line-height:1.35;padding-top:6px}
+li span{display:block;margin-top:2px;font-size:.93rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:30px;min-height:54px;padding:12px 12px 12px 24px;border-radius:999px;background:var(--grad);color:#06130F;font-weight:800;text-decoration:none;box-shadow:0 10px 34px -10px rgb(185 242 122 / 55%)}
+.btn i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#06130F;color:var(--lime);font-style:normal}
+.note{margin-top:22px;font-size:.88rem;color:var(--muted)}
+.note a{color:var(--mint);text-underline-offset:4px}
+@media (min-width:600px){.card{padding:52px 48px}}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FBF8A"/><stop offset="1" stop-color="#0B6E52"/></linearGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8F46A"/><stop offset="1" stop-color="#7FF2C6"/></linearGradient>
+<symbol id="logo" viewBox="0 0 338 351">__LOGO_PATHS__</symbol></defs></svg>
+
+<main class="card">
+  <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+  <h1>Richiesta ricevuta. <span>Grazie!</span></h1>
+  <p class="lead">Abbiamo ricevuto i tuoi dati e iniziamo a guardare il tuo profilo. Ecco cosa succede adesso.</p>
+  <ol>
+    <li><b>1</b><div><strong>Ti scriviamo su WhatsApp entro 48 ore lavorative</strong><span>Tieni d'occhio WhatsApp: il primo messaggio arriva da Metodo Nutrizione.</span></div></li>
+    <li><b>2</b><div><strong>Fissiamo la videochiamata di 20 minuti</strong><span>Oppure, se preferisci, ti mandiamo l'analisi per iscritto.</span></div></li>
+    <li><b>3</b><div><strong>Ricevi l'analisi e decidi tu</strong><span>Revisione del profilo, percorso di contatto e 3 interventi prioritari. Nessun obbligo di proseguire.</span></div></li>
+  </ol>
+  <a class="btn" href="index.html">Torna al sito <i aria-hidden="true">→</i></a>
+  <p class="note">Hai sbagliato un dato o vuoi aggiungere qualcosa? Scrivici a <a href="mailto:metodonutrizioneagency@gmail.com">metodonutrizioneagency@gmail.com</a></p>
+</main>
+</body>
+</html>
