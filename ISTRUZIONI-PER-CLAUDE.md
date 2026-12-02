@@ -63,7 +63,7 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 - [ ] **Video di presentazione:** al momento è un segnaposto. Lo script è in `documenti/script-vsl.md`. Gabriele manderà il video quando è pronto: va inserito al posto del blocco `.video-inner`, con un `<iframe>` o un `<video>`.
 - [x] **Privacy:** sede inserita (Via Portuense 447, Roma). La bozza va comunque fatta rivedere a un consulente.
 - [ ] **Pixel di Meta:** manca l'ID. Inseriscilo in `META_PIXEL_ID` e rilancia il build.
-- [ ] **Anteprima social:** l'immagine c'è (`sorgenti/asset/og-image.jpg`). Va impostato `SITE_URL` con l'indirizzo definitivo (prima quello di Netlify, poi il dominio) e rilanciato il build.
+- [x] **Anteprima social:** attiva con `SITE_URL = "https://metodo-nutrizione.netlify.app"`. Con il dominio personalizzato va aggiornato `SITE_URL` e rilanciato il build.
 - [ ] **Alias FormSubmit** da inserire dopo l'attivazione (vedi sopra).
 - [ ] **Dominio personalizzato**, previsto più avanti: si imposta su Netlify e il modulo funziona già.
 

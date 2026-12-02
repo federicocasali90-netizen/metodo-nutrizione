@@ -9,7 +9,7 @@ import shutil
 # ===== Impostazioni =====
 # Indirizzo definitivo del sito, senza "/" finale (es. "https://metodonutrizione.it").
 # Se è vuoto, i tag og:url, og:image e canonical non vengono inseriti.
-SITE_URL = ""
+SITE_URL = "https://metodo-nutrizione.netlify.app"
 # ID del Pixel di Meta (solo cifre). Se è vuoto, banner cookie e Pixel non vengono inseriti.
 META_PIXEL_ID = ""
 
