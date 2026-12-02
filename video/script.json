@@ -1,0 +1,40 @@
+{
+  "_nota": "Script VSL 90 secondi. 'text' = sottotitolo; 'say' (facoltativo) = come la voce sintetica deve pronunciarlo.",
+  "segments": [
+    { "id": "gancio", "sentences": [
+      { "text": "Se sei nutrizionista e la tua agenda dipende ancora dal passaparola, questi novanta secondi sono per te." }
+    ]},
+    { "id": "riconoscimento", "sentences": [
+      { "text": "Ci sono mesi pieni e mesi vuoti, e non è chiaro perché." },
+      { "text": "Pubblichi con costanza, i contenuti raccolgono like, spesso dai colleghi, ma quasi mai un messaggio per prenotare.",
+        "say": "Pubblichi con costanza, i contenuti raccolgono laik, spesso dai colleghi, ma quasi mai un messaggio per prenotare." },
+      { "text": "E chi arriva, spesso fa una prima visita… e poi sparisce.",
+        "say": "E chi arriva, spesso fa una prima visita, e poi sparisce." }
+    ]},
+    { "id": "causa", "sentences": [
+      { "text": "Il problema non è la tua competenza." },
+      { "text": "Chi ti trova online decide in pochi secondi, e in quei secondi il tuo profilo non dice chiaramente chi sei, per chi lavori e come si prenota.",
+        "say": "Chi ti trova onlain decide in pochi secondi, e in quei secondi il tuo profilo non dice chiaramente chi sei, per chi lavori, e come si prenota." }
+    ]},
+    { "id": "metodo", "sentences": [
+      { "text": "Io sono Gabriele, e con Metodo Nutrizione lavoro solo con nutrizionisti e biologi nutrizionisti." },
+      { "text": "Colleghiamo quattro cose: posizionamento, profilo, contenuti e percorso di contatto, fino alla prenotazione.",
+        "say": "Colleghiamo quattro cose: posizionamento, profilo, contenuti, e percorso di contatto, fino alla prenotazione." },
+      { "text": "Quando serve, aggiungiamo le campagne Meta.",
+        "say": "Quando serve, aggiungiamo le campagne Mèta." },
+      { "text": "Sempre nel rispetto della comunicazione sanitaria: niente promesse di risultati." }
+    ]},
+    { "id": "prova", "sentences": [
+      { "text": "Come con Giulia, nutrizionista a Roma: più chiarezza su a chi si rivolge e su come presenta i suoi percorsi." }
+    ]},
+    { "id": "offerta", "sentences": [
+      { "text": "Per questo partiamo da un'analisi gratuita del tuo profilo." },
+      { "text": "Cosa vede un potenziale paziente nei primi secondi, dove si perde chi vorrebbe prenotare, e tre interventi prioritari, che puoi applicare anche senza di noi." }
+    ]},
+    { "id": "invito", "sentences": [
+      { "text": "Nessun pagamento, nessun impegno." },
+      { "text": "Compila il modulo qui sotto: ti scriviamo su WhatsApp entro 48 ore lavorative.",
+        "say": "Compila il modulo qui sotto: ti scriviamo su uotsapp entro quarantotto ore lavorative." }
+    ]}
+  ]
+}

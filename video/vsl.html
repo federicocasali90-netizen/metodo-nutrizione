@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url('__MANROPE__') format('woff2');font-weight:400 800}
+@font-face{font-family:'DM Serif';src:url('__DMSERIF_I__') format('woff2');font-style:italic}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#050D0B}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Manrope,sans-serif;font-weight:500;color:#EEF6F1;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3{margin:0}
+
+/* sfondo */
+.bg{position:absolute;inset:0;background:#050D0B}
+.blob{position:absolute;border-radius:50%;will-change:transform}
+.b1{width:1300px;height:1300px;background:radial-gradient(circle,rgb(31 191 138 / 34%),transparent 62%)}
+.b2{width:1000px;height:1000px;background:radial-gradient(circle,rgb(216 244 106 / 13%),transparent 62%)}
+.b3{width:900px;height:900px;background:radial-gradient(circle,rgb(127 242 198 / 15%),transparent 62%)}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 45%,transparent 55%,rgb(0 0 0 / 55%))}
+
+.scene{position:absolute;inset:0;opacity:0}
+[data-at]{opacity:0}
+.abs{position:absolute}
+.center-x{left:0;right:0;text-align:center}
+.accent{font-family:'DM Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;background:linear-gradient(95deg,#7FF2C6 10%,#D8F46A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.kicker{display:inline-flex;align-items:center;gap:14px;padding:10px 22px 10px 16px;border-radius:999px;background:rgb(255 255 255 / 6%);border:1px solid rgb(238 246 241 / 14%);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7FF2C6}
+.kicker::before{content:"";width:11px;height:11px;border-radius:50%;background:#D8F46A;box-shadow:0 0 16px #D8F46A}
+.h-big{font-size:118px;font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.h-mid{font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.04}
+.glass{background:linear-gradient(160deg,rgb(255 255 255 / 8%),rgb(255 255 255 / 3%));border:1px solid rgb(127 242 198 / 26%);box-shadow:0 40px 100px -40px rgb(0 0 0 / 85%),inset 0 1px 0 rgb(255 255 255 / 8%)}
+.kin .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .24em;margin:0 -.04em -.24em}
+.kin .w>span{display:inline-block}
+.grad-btn{background:linear-gradient(110deg,#E2F77E 0%,#B9F27A 45%,#7FF2C6 100%);color:#06130F}
+.muted{color:#B7C9C0}
+
+/* logo */
+.logo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 40px rgb(127 242 198 / 40%))}
+.logo .leaf{transform-box:fill-box;transform-origin:center}
+
+/* riconoscimento */
+.plist{left:150px;top:300px;width:640px;display:grid;gap:26px}
+.pitem{display:grid;grid-template-columns:76px 1fr;gap:26px;align-items:center;padding:26px 30px;border-radius:30px;opacity:.28}
+.pitem b{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;font-size:34px;font-weight:800;border:2px solid rgb(127 242 198 / 45%);color:#EEF6F1}
+.pitem.on b{background:linear-gradient(110deg,#E2F77E,#B9F27A 45%,#7FF2C6);color:#06130F;border-color:transparent;box-shadow:0 0 40px rgb(185 242 122 / 55%)}
+.pitem strong{font-size:36px;font-weight:750;letter-spacing:-.02em;line-height:1.2}
+.illus{left:880px;top:150px;width:900px;height:680px;opacity:0}
+.bars{position:absolute;left:40px;right:40px;bottom:90px;height:440px;display:flex;align-items:flex-end;gap:22px}
+.bar{flex:1;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#D8F46A,#1FBF8A);transform-origin:bottom;box-shadow:0 0 30px -6px rgb(127 242 198 / 50%)}
+.bar.low{background:linear-gradient(180deg,rgb(127 242 198 / 55%),rgb(31 191 138 / 25%));box-shadow:none}
+.months{position:absolute;left:40px;right:40px;bottom:40px;display:flex;gap:22px}
+.months span{flex:1;text-align:center;font-size:24px;font-weight:700;color:#7E948A}
+.phone{position:absolute;width:380px;height:740px;border-radius:56px;padding:16px;background:#0B1A16;border:2px solid rgb(238 246 241 / 16%);box-shadow:0 50px 120px -30px rgb(0 0 0 / 90%),0 0 0 10px rgb(255 255 255 / 3%)}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#0F2420}
+.post-head{display:flex;align-items:center;gap:14px;padding:22px 20px}
+.av{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,#1FBF8A,#D8F46A)}
+.ln{height:14px;border-radius:7px;background:rgb(238 246 241 / 22%)}
+.post-img{height:348px;background:radial-gradient(120px 120px at 50% 52%,#E9F6C9 0 46%,transparent 47%),radial-gradient(160px 160px at 50% 52%,#F4FFF0 0 49%,transparent 50%),radial-gradient(circle at 62% 46%,#7FD36B 0 7%,transparent 8%),radial-gradient(circle at 42% 58%,#F2A65A 0 6%,transparent 7%),radial-gradient(circle at 55% 62%,#E8D36A 0 5%,transparent 6%),linear-gradient(150deg,#2E6B56,#173D33)}
+.post-bar{display:flex;align-items:center;gap:14px;padding:20px;font-size:26px;font-weight:800}
+.heart{width:38px;height:38px;fill:#FF6B81}
+.fheart{position:absolute;width:44px;height:44px;fill:#FF6B81;opacity:0}
+.inbox{position:absolute;left:470px;top:150px;width:420px;padding:34px;border-radius:34px}
+.inbox h3{font-size:30px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.inbox .zero{display:grid;place-items:center;min-width:52px;height:52px;padding:0 14px;border-radius:999px;background:rgb(255 255 255 / 8%);border:1px solid rgb(238 246 241 / 18%);font-size:26px}
+.inbox .empty{margin-top:34px;padding:40px 20px;border-radius:24px;border:2px dashed rgb(238 246 241 / 16%);text-align:center;font-size:26px;line-height:1.4;color:#B7C9C0}
+.inbox .empty svg{width:64px;height:64px;margin:0 auto 18px;stroke:#7E948A}
+.cal{position:absolute;left:60px;top:90px;width:620px;padding:36px;border-radius:36px}
+.cal h3{font-size:32px;font-weight:800;margin-bottom:26px}
+.slot{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;padding:24px 26px;border-radius:22px;margin-top:16px;font-size:28px;font-weight:700;background:rgb(255 255 255 / 5%);border:1px solid rgb(238 246 241 / 12%)}
+.slot .d{color:#7FF2C6}
+.slot .ok{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(110deg,#E2F77E,#7FF2C6);color:#06130F;font-weight:900}
+.slot.ghost{border-style:dashed;background:transparent;color:#7E948A}
+.slot.ghost .d{color:#7E948A}
+.person{position:absolute;left:730px;top:200px;width:150px;height:200px}
+.person i{position:absolute;left:40px;top:0;width:70px;height:70px;border-radius:50%;background:#B7C9C0}
+.person u{position:absolute;left:5px;top:84px;width:140px;height:110px;border-radius:70px 70px 20px 20px;background:#B7C9C0}
+
+/* causa */
+.blurprof .screen{filter:blur(5px)}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 4px}
+.grid9 i{aspect-ratio:1;border-radius:4px}
+.ring{position:absolute;left:330px;top:330px;width:260px;height:260px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:84px;font-weight:800;letter-spacing:-.04em}
+.ring .lab{position:absolute;left:0;right:0;top:280px;text-align:center;font-size:26px;font-weight:700;color:#B7C9C0}
+.q{position:absolute;display:flex;align-items:center;gap:18px;padding:24px 34px 24px 24px;border-radius:999px;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.q b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(110deg,#E2F77E,#7FF2C6);color:#06130F;font-size:34px}
+
+/* metodo */
+.namecard{left:560px;top:470px;width:800px;padding:44px 50px;border-radius:40px;text-align:center}
+.namecard strong{display:block;font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.namecard span{display:block;margin-top:12px;font-size:32px;font-weight:600;color:#B7C9C0}
+.chipline{left:0;right:0;top:770px;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;background:rgb(216 244 106 / 12%);border:1px solid rgb(216 244 106 / 40%);font-size:32px;font-weight:750;color:#D8F46A}
+.flow{left:100px;right:100px;top:390px;height:220px}
+.fline{position:absolute;left:150px;right:150px;top:108px;height:4px;border-radius:2px;background:rgb(238 246 241 / 12%)}
+.fline span{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#7FF2C6,#D8F46A);transform-origin:left;box-shadow:0 0 20px #7FF2C6}
+.node{position:absolute;top:0;width:300px;height:220px;padding:28px;border-radius:32px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#14322B,#0B1D18)!important}
+.node b{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;font-size:28px;font-weight:800;background:rgb(255 255 255 / 8%);border:1px solid rgb(238 246 241 / 18%)}
+.node.on b{background:linear-gradient(110deg,#E2F77E,#B9F27A 45%,#7FF2C6);color:#06130F;border:0;box-shadow:0 0 34px rgb(185 242 122 / 60%)}
+.node strong{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+.node.final{border-color:rgb(216 244 106 / 60%);background:linear-gradient(160deg,#2A3D1E,#13261C)!important}
+.node.final b{background:linear-gradient(110deg,#E2F77E,#7FF2C6);color:#06130F;border:0}
+.meta{left:0;right:0;top:690px;text-align:center}
+.meta .chip{background:rgb(127 242 198 / 12%);border-color:rgb(127 242 198 / 40%);color:#7FF2C6}
+.rules{left:0;right:0;top:690px;display:flex;justify-content:center;gap:22px}
+.rule{display:inline-flex;align-items:center;gap:16px;padding:18px 30px;border-radius:999px;font-size:32px;font-weight:750;background:rgb(255 255 255 / 6%);border:1px solid rgb(238 246 241 / 16%)}
+.rule svg{width:36px;height:36px}
+
+/* prova */
+.quote{left:250px;top:260px;width:1420px;padding:80px 90px 56px;border-radius:44px}
+.quote .qm{position:absolute;top:-60px;left:60px;font-family:'DM Serif',serif;font-size:220px;line-height:1;background:linear-gradient(95deg,#7FF2C6,#D8F46A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote p{font-family:'DM Serif',serif;font-style:italic;font-size:58px;line-height:1.32;color:#EEF6F1}
+.quote p .qw{opacity:.12}
+.who{display:flex;align-items:center;gap:24px;margin-top:44px;padding-top:34px;border-top:1px solid rgb(238 246 241 / 14%)}
+.who .gg{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:30px;font-weight:800}
+.who strong{display:block;font-size:34px;font-weight:800}
+.who div span{display:block;font-size:26px;color:#B7C9C0}
+.who .gg{color:#06130F}
+
+/* offerta */
+.offer3{left:140px;right:140px;top:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.oitem{padding:40px 38px;border-radius:36px;min-height:300px}
+.oitem .ck{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;margin-bottom:30px;box-shadow:0 0 34px -4px rgb(185 242 122 / 60%)}
+.oitem .ck svg{width:34px;height:34px;stroke:#06130F}
+.oitem strong{display:block;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.oitem span{display:block;margin-top:14px;font-size:26px;color:#B7C9C0}
+.oitem .extra{color:#D8F46A;font-weight:700}
+
+/* invito */
+.pills{left:0;right:0;top:440px;display:flex;justify-content:center;gap:24px}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:20px 34px;border-radius:999px;font-size:36px;font-weight:800;background:rgb(255 255 255 / 6%);border:1px solid rgb(127 242 198 / 30%)}
+.pill svg{width:36px;height:36px;stroke:#D8F46A}
+.cta{left:0;right:0;top:620px;text-align:center}
+.cta a{display:inline-flex;align-items:center;gap:24px;padding:30px 34px 30px 52px;border-radius:999px;font-size:44px;font-weight:800;letter-spacing:-.01em;text-decoration:none;box-shadow:0 20px 60px -14px rgb(185 242 122 / 65%)}
+.cta a i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#06130F;color:#D8F46A;font-style:normal;font-size:34px}
+.notif{left:1300px;top:120px;width:520px;padding:26px 30px;border-radius:30px;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center}
+.notif .wa{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#25D366}
+.notif .wa svg{width:36px;height:36px;fill:#fff}
+.notif strong{display:block;font-size:26px;font-weight:800}
+.notif span{display:block;font-size:24px;color:#C3D3CB;line-height:1.35}
+
+/* fine */
+.endbrand{left:0;right:0;top:600px;text-align:center}
+.endbrand b{display:block;font-size:64px;font-weight:800;letter-spacing:.18em}
+.endbrand span{display:block;margin-top:6px;font-size:40px;font-weight:600;letter-spacing:.3em;color:#B7C9C0}
+.endline{left:0;right:0;top:820px;text-align:center;font-size:34px;font-weight:700;color:#7FF2C6}
+
+/* sottotitoli */
+.subs{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;pointer-events:none}
+.subs span{max-width:1560px;padding:14px 34px;border-radius:20px;background:rgb(3 10 8 / 74%);border:1px solid rgb(238 246 241 / 8%);font-size:46px;font-weight:700;line-height:1.3;text-align:center;letter-spacing:-.01em;opacity:0}
+.nosubs .subs{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FBF8A"/><stop offset="1" stop-color="#0B6E52"/></linearGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8F46A"/><stop offset="1" stop-color="#7FF2C6"/></linearGradient>
+<symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+  <!-- 1. GANCIO -->
+  <section class="scene" data-seg="gancio">
+    <div class="abs logo" data-logo="0.1" style="left:880px;top:130px;width:160px;height:166px">__LOGO_SVG__</div>
+    <h1 class="abs center-x h-big kin" data-kin="0.55" data-step="0.11" style="top:370px">La tua agenda dipende<br>ancora dal <em>passaparola?</em></h1>
+    <p class="abs center-x" data-at="gancio.0~novanta" data-anim="rise" style="top:690px;font-size:46px;font-weight:600;color:#B7C9C0">Questi <b style="color:#D8F46A">90 secondi</b> sono per te.</p>
+  </section>
+
+  <!-- 2. RICONOSCIMENTO -->
+  <section class="scene" data-seg="riconoscimento">
+    <div class="abs" data-at="riconoscimento.0-0.4" data-anim="rise" style="left:150px;top:170px"><span class="kicker">Ti suona familiare?</span></div>
+    <div class="abs plist">
+      <div class="pitem glass" data-on="riconoscimento.0"><b>1</b><strong>Agenda irregolare</strong></div>
+      <div class="pitem glass" data-on="riconoscimento.1"><b>2</b><strong>Contenuti che non portano richieste</strong></div>
+      <div class="pitem glass" data-on="riconoscimento.2"><b>3</b><strong>Visite che restano singole</strong></div>
+    </div>
+    <!-- A: mesi -->
+    <div class="abs illus glass" data-show="riconoscimento.0" data-until="riconoscimento.1" style="border-radius:40px">
+      <p class="abs" style="left:44px;top:40px;font-size:30px;font-weight:800">Prenotazioni per mese</p>
+      <p class="abs muted" style="left:44px;top:84px;font-size:24px">Mesi pieni, mesi vuoti</p>
+      <div class="bars" id="bars"></div>
+      <div class="months"><span>G</span><span>F</span><span>M</span><span>A</span><span>M</span><span>G</span><span>L</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+    </div>
+    <!-- B: like senza messaggi -->
+    <div class="abs illus" data-show="riconoscimento.1" data-until="riconoscimento.2">
+      <div class="phone" style="left:20px;top:-40px">
+        <div class="screen">
+          <div class="post-head"><div class="av"></div><div style="flex:1;display:grid;gap:10px"><div class="ln" style="width:60%"></div><div class="ln" style="width:35%;opacity:.6"></div></div></div>
+          <div class="post-img"></div>
+          <div class="post-bar"><svg class="heart"><use href="#hrt"/></svg><span id="likes">0</span><span class="muted" style="font-weight:600;font-size:22px">Mi piace</span></div>
+          <div style="padding:0 20px;display:grid;gap:12px"><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div></div>
+          <div id="hearts"></div>
+        </div>
+      </div>
+      <div class="inbox glass" data-at="riconoscimento.1~messaggio" data-anim="pop">
+        <h3>Messaggi <span class="zero">0</span></h3>
+        <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nessuna richiesta<br>di prenotazione</div>
+      </div>
+    </div>
+    <!-- C: visita singola -->
+    <div class="abs illus" data-show="riconoscimento.2" data-until="causa.0">
+      <div class="cal glass">
+        <h3>Agenda</h3>
+        <div class="slot" data-at="riconoscimento.2~prima" data-anim="left"><span class="d">Lun 10:00</span><span>Prima visita</span><span class="ok">✓</span></div>
+        <div class="slot ghost" id="ghost" data-at="riconoscimento.2~poi" data-anim="left"><span class="d">+30 giorni</span><span>Controllo</span><span style="font-size:34px">?</span></div>
+        <div class="slot ghost" data-at="riconoscimento.2~sparisce" data-anim="left" style="opacity:0"><span class="d">+60 giorni</span><span>Percorso</span><span style="font-size:34px">?</span></div>
+      </div>
+      <div class="person" id="person"><i></i><u></u></div>
+    </div>
+  </section>
+
+  <!-- 3. CAUSA -->
+  <section class="scene" data-seg="causa">
+    <h2 class="abs center-x h-big kin" data-kin="causa.0-0.2" data-step="0.09" data-out="causa.1-0.15" style="top:380px">Il problema non è<br>la tua <em>competenza.</em></h2>
+    <div data-show="causa.1" data-until="metodo.0">
+      <div class="ring" data-at="causa.1~pochi" data-anim="pop">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgb(238 246 241 / 12%)" stroke-width="6"/><circle id="ringc" cx="50" cy="50" r="44" fill="none" stroke="url(#gL)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+        <div class="num" id="ringn">3s</div>
+        <div class="lab">per decidere</div>
+      </div>
+      <div class="phone blurprof" data-at="causa.1-0.2" data-anim="rise" style="left:770px;top:150px">
+        <div class="screen">
+          <div style="display:flex;align-items:center;gap:20px;padding:40px 24px 20px"><div class="av" style="width:96px;height:96px"></div><div style="flex:1;display:grid;gap:12px"><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div></div></div>
+          <div style="padding:0 24px 24px;display:grid;gap:12px"><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div></div>
+          <div class="grid9" id="grid9"></div>
+        </div>
+      </div>
+      <div class="q glass" data-at="causa.1~chi sei" data-anim="pop" style="left:1240px;top:250px"><b>?</b>Chi sei?</div>
+      <div class="q glass" data-at="causa.1~per chi" data-anim="pop" style="left:1240px;top:430px"><b>?</b>Per chi lavori?</div>
+      <div class="q glass" data-at="causa.1~come si" data-anim="pop" style="left:1240px;top:610px"><b>?</b>Come si prenota?</div>
+    </div>
+  </section>
+
+  <!-- 4. METODO -->
+  <section class="scene" data-seg="metodo">
+    <div data-show="metodo.0" data-until="metodo.1">
+      <div class="abs logo" data-logo="metodo.0-0.5" style="left:860px;top:150px;width:200px;height:208px">__LOGO_SVG__</div>
+      <div class="abs namecard glass" data-at="metodo.0~gabriele" data-anim="rise"><strong>Gabriele Intoppa</strong><span>Metodo Nutrizione</span></div>
+      <div class="abs chipline" data-at="metodo.0~solo" data-anim="pop"><span class="chip">Solo nutrizionisti e biologi nutrizionisti</span></div>
+    </div>
+    <div data-show="metodo.1" data-until="prova.0">
+      <div class="abs center-x" data-at="metodo.1-0.3" data-anim="rise" style="top:170px"><span class="kicker">Il metodo</span></div>
+      <h2 class="abs center-x h-mid" data-at="metodo.1-0.1" data-anim="rise" style="top:240px;font-size:70px">Quattro cose, <span class="accent">collegate.</span></h2>
+      <div class="abs flow">
+        <div class="fline"><span id="fline"></span></div>
+        <div class="node glass" data-at="metodo.1~posizionamento" data-anim="pop" data-on="metodo.1~posizionamento" style="left:0"><b>1</b><strong>Posizionamento</strong></div>
+        <div class="node glass" data-at="metodo.1~profilo" data-anim="pop" data-on="metodo.1~profilo" style="left:345px"><b>2</b><strong>Profilo</strong></div>
+        <div class="node glass" data-at="metodo.1~contenuti" data-anim="pop" data-on="metodo.1~contenuti" style="left:690px"><b>3</b><strong>Contenuti</strong></div>
+        <div class="node glass" data-at="metodo.1~percorso" data-anim="pop" data-on="metodo.1~percorso" style="left:1035px"><b>4</b><strong>Percorso di contatto</strong></div>
+        <div class="node glass final" data-at="metodo.1~prenotazione" data-anim="pop" style="left:1380px"><b>✓</b><strong>Prenotazione</strong></div>
+      </div>
+      <div class="abs meta" data-at="metodo.2~campagne" data-anim="pop" data-out="metodo.3-0.2"><span class="chip">+ Campagne Meta, quando serve</span></div>
+      <div class="abs rules" data-at="metodo.3~rispetto" data-anim="rise">
+        <span class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="#7FF2C6" stroke-width="1.8"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Comunicazione sanitaria</span>
+        <span class="rule" data-at="metodo.3~niente" data-anim="pop"><svg viewBox="0 0 24 24" fill="none" stroke="#FF8A9B" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>Promesse di risultati</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROVA -->
+  <section class="scene" data-seg="prova">
+    <div class="abs center-x" data-at="prova.0-0.4" data-anim="rise" style="top:120px"><span class="kicker">Chi lavora con noi</span></div>
+    <figure class="abs quote glass" data-at="prova.0-0.3" data-anim="rise" style="margin:0">
+      <span class="qm">“</span>
+      <p id="qtext">Abbiamo messo ordine: a chi mi rivolgo, come presento i miei percorsi e cosa succede quando una persona mi scrive.</p>
+      <figcaption class="who"><span class="gg grad-btn">GG</span><div><strong>Dott.ssa Giulia Giari</strong><span>Nutrizionista · Roma</span></div></figcaption>
+    </figure>
+  </section>
+
+  <!-- 6. OFFERTA -->
+  <section class="scene" data-seg="offerta">
+    <div class="abs center-x" data-at="offerta.0-0.4" data-anim="rise" style="top:150px"><span class="kicker">Si parte da qui</span></div>
+    <h2 class="abs center-x h-mid kin" data-kin="offerta.0-0.2" data-step="0.08" style="top:230px">Un'analisi <em>gratuita</em> del tuo profilo.</h2>
+    <div class="abs offer3">
+      <div class="oitem glass" data-at="offerta.1~cosa vede" data-anim="rise"><div class="ck grad-btn"><svg><use href="#chk"/></svg></div><strong>Cosa vede un paziente</strong><span>nei primi secondi sul tuo profilo</span></div>
+      <div class="oitem glass" data-at="offerta.1~dove" data-anim="rise"><div class="ck grad-btn"><svg><use href="#chk"/></svg></div><strong>Dove si perde</strong><span>chi vorrebbe prenotare</span></div>
+      <div class="oitem glass" data-at="offerta.1~tre" data-anim="rise"><div class="ck grad-btn"><svg><use href="#chk"/></svg></div><strong>3 interventi prioritari</strong><span class="extra" data-at="offerta.1~senza" data-anim="fade">applicabili anche senza di noi</span></div>
+    </div>
+  </section>
+
+  <!-- 7. INVITO -->
+  <section class="scene" data-seg="invito">
+    <h2 class="abs center-x h-mid kin" data-kin="invito.0-0.2" data-step="0.1" style="top:220px">Nessun pagamento. <em>Nessun impegno.</em></h2>
+    <div class="abs pills">
+      <span class="pill" data-at="invito.0+0.3" data-anim="pop"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="m5 12 4.5 4.5L19 7"/></svg>Gratuita</span>
+      <span class="pill" data-at="invito.0+0.5" data-anim="pop"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="m5 12 4.5 4.5L19 7"/></svg>Senza impegno</span>
+      <span class="pill" data-at="invito.1~48" data-anim="pop"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Risposta in 48 ore</span>
+    </div>
+    <div class="abs cta" data-at="invito.1~compila" data-anim="pop"><a class="grad-btn">Compila il modulo qui sotto <i id="arrow">↓</i></a></div>
+    <div class="abs notif glass" data-at="invito.1~whatsapp" data-anim="left">
+      <span class="wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></span>
+      <div><strong>Metodo Nutrizione</strong><span>Ciao! Abbiamo ricevuto la tua richiesta: ecco quando possiamo sentirci…</span></div>
+    </div>
+  </section>
+
+  <!-- 8. CHIUSURA -->
+  <section class="scene" data-seg="fine">
+    <div class="abs logo" data-logo="fine.0" style="left:835px;top:250px;width:250px;height:260px">__LOGO_SVG__</div>
+    <div class="abs endbrand" data-at="fine.0+0.6" data-anim="rise"><b>METODO</b><span>NUTRIZIONE</span></div>
+    <p class="abs endline" data-at="fine.0+1.1" data-anim="rise">Analisi gratuita del profilo · Compila il modulo qui sotto ↓</p>
+  </section>
+
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="subs"><span id="sub"></span></div>
+</div>
+
+<script>
+const CUES = __CUES__;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {
+  out: x => 1 - Math.pow(1 - x, 3),
+  inOut: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+};
+const prog = (t, a, d) => clamp((t - a) / d);
+
+/* ---- tempi: "seg.i", "seg.i~parola", "seg.i@0.5", "seg.i+0.3", "seg.i-0.3", numeri assoluti ---- */
+const cueOf = (seg, i) => CUES.cues.find(c => c.seg === seg && c.i === i);
+const segStart = seg => { const c = CUES.cues.find(c => c.seg === seg); return c ? c.start : (seg === 'fine' ? fineStart() : 0); };
+const lastCue = () => CUES.cues[CUES.cues.length - 1];
+const fineStart = () => lastCue().end + 0.5;
+function T(expr) {
+  if (typeof expr === 'number') return expr;
+  if (/^-?[\d.]+$/.test(expr)) return parseFloat(expr);
+  const m = expr.match(/^([a-z]+)\.(\d+)(?:~([^+\-@]+))?(?:@([\d.]+))?(?:([+\-])([\d.]+))?$/i);
+  if (!m) throw new Error('tempo non valido: ' + expr);
+  const [, seg, i, word, frac, sign, off] = m;
+  let t;
+  if (seg === 'fine') t = fineStart();
+  else {
+    const c = cueOf(seg, +i); if (!c) throw new Error('cue mancante: ' + expr);
+    t = c.start;
+    const dur = c.end - c.start;
+    if (word) { const idx = c.text.toLowerCase().indexOf(word.toLowerCase()); if (idx < 0) throw new Error('parola non trovata: ' + expr); t += dur * idx / c.text.length; }
+    if (frac) t += dur * parseFloat(frac);
+  }
+  if (sign) t += (sign === '+' ? 1 : -1) * parseFloat(off);
+  return t;
+}
+
+/* ---- preparazione ---- */
+const segOrder = ['gancio', 'riconoscimento', 'causa', 'metodo', 'prova', 'offerta', 'invito', 'fine'];
+const scenes = segOrder.map((id, k) => {
+  const el = document.querySelector(`.scene[data-seg="${id}"]`);
+  const a = k === 0 ? 0 : segStart(id) - 0.45;
+  const b = k === segOrder.length - 1 ? 1e9 : segStart(segOrder[k + 1]) - 0.45;
+  return { el, a, b };
+});
+
+/* testo cinetico: parole che emergono */
+document.querySelectorAll('.kin').forEach(el => {
+  const base = T(el.dataset.kin), step = parseFloat(el.dataset.step || '0.1');
+  let n = 0;
+  const wrap = (text, accent) => text.split(/(\s+)/).map(w => {
+    if (!w.trim()) return w;
+    const at = (base + step * n++).toFixed(3);
+    return `<span class="w"><span data-at="${at}" data-anim="word"${accent ? ' class="accent"' : ''}>${w}</span></span>`;
+  }).join('');
+  el.innerHTML = [...el.childNodes].map(nd => nd.nodeType === 3 ? wrap(nd.textContent, false) : nd.tagName === 'EM' ? wrap(nd.textContent, true) : nd.outerHTML).join('');
+});
+
+const anims = [...document.querySelectorAll('[data-at]')].map(el => ({ el, at: T(el.dataset.at), out: el.dataset.out ? T(el.dataset.out) : null, kind: el.dataset.anim || 'rise' }));
+const shows = [...document.querySelectorAll('[data-show]')].map(el => ({ el, a: T(el.dataset.show) - 0.25, b: el.dataset.until ? T(el.dataset.until) - 0.3 : 1e9 }));
+const outs = [...document.querySelectorAll('[data-out]:not([data-at])')].map(el => ({ el, out: T(el.dataset.out) }));
+const ons = [...document.querySelectorAll('[data-on]')].map(el => ({ el, at: T(el.dataset.on) }));
+
+/* logo: foglie che si compongono */
+const logos = [...document.querySelectorAll('[data-logo]')].map(el => {
+  const at = T(el.dataset.logo);
+  const leaves = [...el.querySelectorAll('.leaf')].map((g, k) => {
+    const bb = g.getBBox(); const cx = bb.x + bb.width / 2 - 169, cy = bb.y + bb.height / 2 - 175; const l = Math.hypot(cx, cy) || 1;
+    return { g, dx: cx / l, dy: cy / l, spin: [28, -36, 40, -30][k % 4] };
+  });
+  return { el, at, leaves };
+});
+
+/* barre dei mesi */
+const H = [.86, .3, .62, .95, .24, .5, .18, .74, .34, .9, .4, .56];
+const barsEl = document.getElementById('bars');
+const bars = H.map(h => { const b = document.createElement('div'); b.className = 'bar' + (h < .45 ? ' low' : ''); b.style.height = (h * 100) + '%'; barsEl.appendChild(b); return b; });
+
+/* cuori */
+const heartsEl = document.getElementById('hearts');
+const hearts = Array.from({ length: 14 }, (_, k) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'fheart'); s.innerHTML = '<use href="#hrt"/>'; heartsEl.appendChild(s); return { s, x: 30 + (k * 53) % 290, d: k * 0.23, sw: (k % 2 ? 1 : -1) * (10 + k % 5 * 4) }; });
+
+/* griglia profilo sfocato */
+const g9 = document.getElementById('grid9');
+['#2E6B56', '#4C8F5E', '#1D4A3E', '#7FA35A', '#2A5C4C', '#5E9E7A', '#386B4A', '#8CB86A', '#24584A'].forEach(c => { const i = document.createElement('i'); i.style.background = c; g9.appendChild(i); });
+
+/* citazione parola per parola */
+const qtext = document.getElementById('qtext');
+qtext.innerHTML = qtext.textContent.split(' ').map(w => `<span class="qw">${w}</span>`).join(' ');
+const qwords = [...qtext.querySelectorAll('.qw')];
+
+/* sottotitoli: frasi divise in righe da max ~44 caratteri, tempi proporzionali ai caratteri */
+const subs = [];
+CUES.cues.forEach(c => {
+  const words = c.text.split(' '); const parts = []; let cur = '';
+  words.forEach(w => { const nx = cur ? cur + ' ' + w : w; if (nx.length > 44 && cur) { parts.push(cur); cur = w; } else cur = nx; if (/[,:;.?!…]$/.test(w) && cur.length > 24) { parts.push(cur); cur = ''; } });
+  if (cur) parts.push(cur);
+  const total = parts.reduce((s, p) => s + p.length, 0); let t = c.start;
+  parts.forEach((p, k) => { const d = (c.end - c.start) * p.length / total; subs.push({ text: p, a: t, b: k === parts.length - 1 ? c.end + 0.25 : t + d }); t += d; });
+});
+const subEl = document.getElementById('sub');
+
+const blobs = [...document.querySelectorAll('.blob')];
+const TONES = { gancio: [0.5, 0.15], riconoscimento: [0.62, 0.25], causa: [0.3, 0.2], metodo: [0.5, 0.05], prova: [0.25, 0.3], offerta: [0.7, 0.2], invito: [0.5, 0.25], fine: [0.5, 0.2] };
+
+/* ---- fotogramma al tempo t ---- */
+window.seek = function (t) {
+  /* sfondo */
+  let cur = scenes[0];
+  scenes.forEach(s => { if (t >= s.a) cur = s; });
+  const tone = TONES[cur.el.dataset.seg];
+  blobs[0].style.transform = `translate3d(${1920 * tone[0] - 650 + Math.sin(t * .23) * 120}px,${-300 + 1080 * tone[1] + Math.cos(t * .19) * 80}px,0)`;
+  blobs[1].style.transform = `translate3d(${-200 + Math.sin(t * .17 + 1) * 160}px,${450 + Math.cos(t * .21) * 90}px,0)`;
+  blobs[2].style.transform = `translate3d(${1300 + Math.cos(t * .15) * 140}px,${500 + Math.sin(t * .2 + 2) * 100}px,0)`;
+
+  /* scene con dissolvenza */
+  scenes.forEach(s => {
+    const o = Math.min(prog(t, s.a, 0.45), 1 - prog(t, s.b, 0.45));
+    s.el.style.opacity = o.toFixed(3);
+    s.el.style.visibility = o > 0 ? 'visible' : 'hidden';
+  });
+  shows.forEach(s => { const o = Math.min(prog(t, s.a, 0.4), 1 - prog(t, s.b, 0.35)); s.el.style.opacity = o.toFixed(3); s.el.style.visibility = o > 0 ? 'visible' : 'hidden'; });
+
+  /* entrate */
+  anims.forEach(({ el, at, out, kind }) => {
+    const p = prog(t, at, kind === 'word' ? 0.7 : 0.65), e = E.out(p);
+    let o = kind === 'word' ? 1 : e, tr = '';
+    if (kind === 'rise') tr = `translate3d(0,${(1 - e) * 46}px,0)`;
+    else if (kind === 'left') tr = `translate3d(${(1 - e) * -70}px,0,0)`;
+    else if (kind === 'pop') { const b = E.back(prog(t, at, 0.6)); tr = `scale(${0.7 + 0.3 * b})`; o = clamp(p * 2.2); }
+    else if (kind === 'word') tr = `translate3d(0,${(1 - e) * 110}%,0)`;
+    if (out != null) o *= 1 - prog(t, out, 0.35);
+    el.style.opacity = (t < at ? 0 : o).toFixed(3);
+    el.style.transform = tr;
+  });
+  outs.forEach(({ el, out }) => { el.style.opacity = (1 - prog(t, out, 0.35)).toFixed(3); });
+  ons.forEach(({ el, at }) => { el.classList.toggle('on', t >= at); if (el.classList.contains('pitem')) el.style.opacity = t >= at ? 1 : .28; });
+
+  /* logo */
+  logos.forEach(({ el, at, leaves }) => {
+    const p = E.out(prog(t, at, 1.6));
+    el.style.opacity = clamp((t - at) / .5).toFixed(3);
+    el.style.transform = `translateY(${Math.sin(t * .9) * 6}px) rotate(${Math.sin(t * .5) * 2}deg)`;
+    leaves.forEach(L => { const k = 1 - p; L.g.style.transform = `translate(${L.dx * 140 * k}px,${L.dy * 140 * k}px) rotate(${L.spin * k}deg) scale(${1 - .3 * k})`; });
+  });
+
+  /* mesi */
+  const ba = T('riconoscimento.0-0.1');
+  bars.forEach((b, k) => { b.style.transform = `scaleY(${E.out(prog(t, ba + k * .08, .7)).toFixed(3)})`; });
+
+  /* like */
+  const la = T('riconoscimento.1~raccolgono');
+  document.getElementById('likes').textContent = Math.round(312 * E.out(prog(t, la, 2.2)));
+  hearts.forEach(h => { const p = prog(t, la + h.d, 1.8); h.s.style.opacity = (p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0).toFixed(3); h.s.style.transform = `translate(${h.x + Math.sin(p * 6) * h.sw}px,${640 - p * 520}px) scale(${.6 + p * .5})`; });
+
+  /* paziente che sparisce */
+  const pa = T('riconoscimento.2~sparisce');
+  const pe = E.inOut(prog(t, pa, 1.2));
+  document.getElementById('person').style.cssText = `opacity:${(clamp(prog(t, T('riconoscimento.2~prima'), .5)) * (1 - pe)).toFixed(3)};transform:translateX(${pe * 120}px)`;
+
+  /* conto alla rovescia */
+  const ra = T('causa.1~pochi');
+  const rp = prog(t, ra + .3, 3);
+  document.getElementById('ringc').setAttribute('stroke-dashoffset', (276.5 * rp).toFixed(1));
+  document.getElementById('ringn').textContent = Math.max(0, Math.ceil(3 - rp * 3 - 1e-6)) + 's';
+
+  /* linea del metodo */
+  const fa = T('metodo.1~posizionamento'), fb = T('metodo.1~prenotazione');
+  document.getElementById('fline').style.transform = `scaleX(${E.inOut(prog(t, fa, fb - fa + .3)).toFixed(3)})`;
+
+  /* citazione */
+  const qa = T('prova.0-0.1'), qd = (cueOf('prova', 0).end - cueOf('prova', 0).start) + 0.4;
+  qwords.forEach((w, k) => { w.style.opacity = (0.12 + 0.88 * E.out(prog(t, qa + qd * k / qwords.length, 0.5))).toFixed(3); });
+
+  /* freccia CTA */
+  const ar = document.getElementById('arrow'); if (ar) ar.style.transform = `translateY(${Math.abs(Math.sin(t * 3.2)) * 8}px)`;
+
+  /* sottotitoli */
+  const s = subs.find(s => t >= s.a && t < s.b);
+  if (s) { subEl.textContent = s.text; subEl.style.opacity = Math.min(prog(t, s.a, .12), 1 - prog(t, s.b - .1, .1)).toFixed(3); }
+  else subEl.style.opacity = 0;
+};
+window.DURATION = CUES.duration;
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>
