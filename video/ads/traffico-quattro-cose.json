@@ -1,0 +1,43 @@
+{
+ "ad": "traffico-quattro-cose",
+ "timing": {
+  "lead_in": 0.8,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Quattro cose che il profilo di un nutrizionista deve dire in pochi secondi."
+    }
+   ]
+  },
+  {
+   "id": "lista",
+   "sentences": [
+    {
+     "text": "Chi sei. Per chi lavori. Come lavori. E come si prenota."
+    }
+   ]
+  },
+  {
+   "id": "ponte",
+   "sentences": [
+    {
+     "text": "Se ne manca anche solo una, le richieste si perdono per strada."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Scopri come lavoriamo con i nutrizionisti: trovi tutto sul nostro sito."
+    }
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@
  *   node render.js --cues out/cues.json --audio out/voce.wav --out out/vsl.mp4
  *   node render.js --cues out/cues.json --preview 3,12.5,40 --dir out/anteprime
  * Opzioni: --fps 30  --workers 3  --nosubs  --fake (tempi stimati da script.json, senza voce)
+ *   Ads:   --page ads/ads.html --ad lead1-passaparola --format 9x16|4x5
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -25,18 +26,24 @@ function fakeCues() {
   return { duration: +(t + 3.2).toFixed(3), cues };
 }
 
-function buildHtml(cues) {
+const FORMATS = { '16x9': { w: 1920, h: 1080 }, '9x16': { w: 1080, h: 1920, safe: 250 }, '4x5': { w: 1080, h: 1350, safe: 175 } };
+
+function buildHtml(cues, page, fmt, ad) {
   const logo = fs.readFileSync(path.join(ASSET, 'logo_paths.txt'), 'utf8').split('<path').filter(s => s.trim()).map(p => `<g class="leaf"><path ${p.trim()}</g>`).join('');
   const svg = `<svg viewBox="0 0 338 351">${logo}</svg>`;
-  return fs.readFileSync(path.join(HERE, 'vsl.html'), 'utf8')
+  const paths = fs.readFileSync(path.join(ASSET, 'logo_paths.txt'), 'utf8');
+  return fs.readFileSync(path.join(HERE, page), 'utf8')
+    .split('__W__').join(String(fmt.w)).split('__H__').join(String(fmt.h))
+    .split('__SAFE__').join(String(fmt.safe || 0)).split('__WMTOP__').join(String(Math.round(fmt.h / 2 - 467)))
+    .split('__AD__').join(ad || '').split('__LOGO_PATHS__').join(paths)
     .replace('__MANROPE__', fs.readFileSync(path.join(ASSET, 'manrope.txt'), 'utf8').trim())
     .replace('__DMSERIF_I__', fs.readFileSync(path.join(ASSET, 'dmserif_italic.txt'), 'utf8').trim())
     .split('__LOGO_SVG__').join(svg)
     .replace('__CUES__', JSON.stringify(cues));
 }
 
-async function openPage(browser, html, nosubs) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+async function openPage(browser, html, nosubs, fmt) {
+  const page = await browser.newPage({ viewport: { width: fmt.w, height: fmt.h }, deviceScaleFactor: 1 });
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.setContent(html, { waitUntil: 'load' });
@@ -48,14 +55,16 @@ async function openPage(browser, html, nosubs) {
 
 (async () => {
   const cues = opt('fake') ? fakeCues() : JSON.parse(fs.readFileSync(opt('cues'), 'utf8'));
-  const html = buildHtml(cues);
+  const fmt = FORMATS[opt('format', '16x9')];
+  if (!fmt) throw new Error('formato sconosciuto');
+  const html = buildHtml(cues, opt('page', 'vsl.html'), fmt, opt('ad', ''));
   const fps = +opt('fps', 30);
   const browser = await chromium.launch();
 
   if (opt('preview')) {
     const dir = opt('dir', path.join(HERE, 'out', 'anteprime'));
     fs.mkdirSync(dir, { recursive: true });
-    const page = await openPage(browser, html, opt('nosubs'));
+    const page = await openPage(browser, html, opt('nosubs'), fmt);
     for (const t of String(opt('preview')).split(',').map(Number)) {
       await page.evaluate(t => window.seek(t), t);
       await page.screenshot({ path: path.join(dir, `t${t.toFixed(1).padStart(5, '0')}.png`) });
@@ -75,7 +84,7 @@ async function openPage(browser, html, nosubs) {
   await Promise.all(Array.from({ length: workers }, async (_, w) => {
     const a = w * per, b = Math.min(total, a + per);
     if (a >= b) return;
-    const page = await openPage(browser, html, opt('nosubs'));
+    const page = await openPage(browser, html, opt('nosubs'), fmt);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(fps), path.join(tmp, `p${w}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
     const closed = new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()));

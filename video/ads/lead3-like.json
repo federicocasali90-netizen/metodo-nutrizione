@@ -1,0 +1,47 @@
+{
+ "ad": "lead3-like",
+ "timing": {
+  "lead_in": 0.8,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Tanti like, ma pochi messaggi per prenotare?",
+     "say": "Tanti laik, ma pochi messaggi per prenotare?"
+    }
+   ]
+  },
+  {
+   "id": "perche",
+   "sentences": [
+    {
+     "text": "Spesso i like arrivano dai colleghi, mentre chi vorrebbe prenotare non trova la strada.",
+     "say": "Spesso i laik arrivano dai colleghi, mentre chi vorrebbe prenotare non trova la strada."
+    }
+   ]
+  },
+  {
+   "id": "metodo",
+   "sentences": [
+    {
+     "text": "Noi di Metodo Nutrizione colleghiamo profilo, contenuti e percorso di contatto, fino alla prenotazione.",
+     "say": "Noi di Metodo Nutrizione colleghiamo profilo, contenuti, e percorso di contatto, fino alla prenotazione."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Inizia dall'analisi gratuita del tuo profilo: ti scriviamo su WhatsApp entro 48 ore lavorative.",
+     "say": "Inizia dall'analisi gratuita del tuo profilo: ti scriviamo su uotsapp entro quarantotto ore lavorative."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "ad": "lead1-passaparola",
+ "timing": {
+  "lead_in": 0.8,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "La tua agenda dipende ancora dal passaparola?"
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "sentences": [
+    {
+     "text": "Mesi pieni, mesi vuoti, e non è chiaro perché."
+    }
+   ]
+  },
+  {
+   "id": "causa",
+   "sentences": [
+    {
+     "text": "Spesso non è la tua competenza: è quello che il tuo profilo comunica nei primi secondi."
+    }
+   ]
+  },
+  {
+   "id": "offerta",
+   "sentences": [
+    {
+     "text": "Per questo partiamo da un'analisi gratuita del tuo profilo, con tre interventi prioritari applicabili anche senza di noi."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Richiedila adesso: ti scriviamo su WhatsApp entro 48 ore lavorative.",
+     "say": "Richiedila adesso: ti scriviamo su uotsapp entro quarantotto ore lavorative."
+    }
+   ]
+  }
+ ]
+}

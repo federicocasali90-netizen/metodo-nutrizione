@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url('__MANROPE__') format('woff2');font-weight:400 800}
+@font-face{font-family:'DM Serif';src:url('__DMSERIF_I__') format('woff2');font-style:italic}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:__W__px;height:__H__px;overflow:hidden;background:#050D0B}
+p,h1,h2,h3,figure{margin:0}
+#stage{position:relative;width:__W__px;height:__H__px;overflow:hidden;font-family:Manrope,sans-serif;font-weight:500;color:#EEF6F1;-webkit-font-smoothing:antialiased}
+/* area sicura: 1080x1000, fuori dalle zone coperte dall'interfaccia di Reels e Storie */
+#safe{position:absolute;left:0;top:__SAFE__px;width:1080px;height:1000px}
+
+.bg{position:absolute;inset:0;background:#050D0B}
+.blob{position:absolute;border-radius:50%}
+.b1{width:1300px;height:1300px;background:radial-gradient(circle,rgb(31 191 138 / 34%),transparent 62%)}
+.b2{width:1000px;height:1000px;background:radial-gradient(circle,rgb(216 244 106 / 13%),transparent 62%)}
+.b3{width:900px;height:900px;background:radial-gradient(circle,rgb(127 242 198 / 15%),transparent 62%)}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgb(0 0 0 / 55%))}
+.watermark{position:absolute;left:50%;width:900px;height:935px;margin-left:-450px;opacity:.05}
+.watermark svg{width:100%;height:100%}
+
+.scene{position:absolute;inset:0;opacity:0}
+[data-at]{opacity:0}
+.abs{position:absolute}
+.cx{left:0;right:0;text-align:center}
+.accent{font-family:'DM Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;background:linear-gradient(95deg,#7FF2C6 10%,#D8F46A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.kicker{display:inline-flex;align-items:center;gap:12px;padding:9px 20px 9px 14px;border-radius:999px;background:rgb(255 255 255 / 6%);border:1px solid rgb(238 246 241 / 14%);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7FF2C6}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:#D8F46A;box-shadow:0 0 14px #D8F46A}
+.h{font-weight:800;letter-spacing:-.045em;line-height:1.04;padding:0 50px}
+.h96{font-size:96px}.h84{font-size:84px}.h76{font-size:76px}
+.glass{background:linear-gradient(160deg,rgb(255 255 255 / 8%),rgb(255 255 255 / 3%));border:1px solid rgb(127 242 198 / 26%);box-shadow:0 40px 100px -40px rgb(0 0 0 / 85%),inset 0 1px 0 rgb(255 255 255 / 8%)}
+.solid{background:linear-gradient(160deg,#14322B,#0B1D18)}
+.kin .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .24em;margin:0 -.04em -.24em}
+.kin .w>span{display:inline-block}
+.grad{background:linear-gradient(110deg,#E2F77E 0%,#B9F27A 45%,#7FF2C6 100%);color:#06130F}
+.muted{color:#B7C9C0}
+
+.brandrow{left:0;right:0;top:0;display:flex;justify-content:center;align-items:center;gap:14px}
+.brandrow svg{width:40px;height:42px}
+.brandrow b{font-size:21px;font-weight:800;letter-spacing:.2em;line-height:1.15}
+.brandrow b span{display:block;font-weight:600;color:#B7C9C0}
+.logo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 40px rgb(127 242 198 / 40%))}
+.logo .leaf{transform-box:fill-box;transform-origin:center}
+
+/* grafiche */
+.chart{left:60px;width:960px;height:560px;border-radius:40px}
+.bars{position:absolute;left:40px;right:40px;bottom:80px;height:360px;display:flex;align-items:flex-end;gap:18px}
+.bar{flex:1;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#D8F46A,#1FBF8A);transform-origin:bottom;box-shadow:0 0 26px -6px rgb(127 242 198 / 50%)}
+.bar.low{background:linear-gradient(180deg,rgb(127 242 198 / 55%),rgb(31 191 138 / 25%));box-shadow:none}
+.months{position:absolute;left:40px;right:40px;bottom:32px;display:flex;gap:18px}
+.months span{flex:1;text-align:center;font-size:22px;font-weight:700;color:#7E948A}
+.phone{position:absolute;width:300px;height:600px;border-radius:48px;padding:13px;background:#0B1A16;border:2px solid rgb(238 246 241 / 16%);box-shadow:0 50px 120px -30px rgb(0 0 0 / 90%),0 0 0 9px rgb(255 255 255 / 3%)}
+.phone.sm{width:260px;height:520px;border-radius:42px;padding:11px}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0F2420}
+.blur .screen>*{filter:blur(4px)}
+.ph-head{display:flex;align-items:center;gap:14px;padding:30px 18px 16px}
+.av{flex:none;width:70px;height:70px;border-radius:50%;background:linear-gradient(140deg,#1FBF8A,#D8F46A)}
+.av.b{background:linear-gradient(140deg,#5E7DD6,#B98AE8)}
+.ln{height:12px;border-radius:6px;background:rgb(238 246 241 / 22%)}
+.lines{padding:0 18px 18px;display:grid;gap:10px}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3px}
+.grid9 i{aspect-ratio:1;border-radius:3px}
+.post-img{height:250px;background:radial-gradient(90px 90px at 50% 52%,#E9F6C9 0 46%,transparent 47%),radial-gradient(120px 120px at 50% 52%,#F4FFF0 0 49%,transparent 50%),radial-gradient(circle at 62% 46%,#7FD36B 0 7%,transparent 8%),radial-gradient(circle at 42% 58%,#F2A65A 0 6%,transparent 7%),linear-gradient(150deg,#2E6B56,#173D33)}
+.post-bar{display:flex;align-items:center;gap:12px;padding:16px 18px;font-size:24px;font-weight:800}
+.heart{width:34px;height:34px;fill:#FF6B81}
+.fheart{position:absolute;left:0;top:0;width:40px;height:40px;fill:#FF6B81;opacity:0}
+.inbox{width:560px;padding:32px;border-radius:34px}
+.inbox h3{display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:800}
+.zero{display:grid;place-items:center;min-width:56px;height:56px;padding:0 16px;border-radius:999px;background:rgb(255 255 255 / 8%);border:1px solid rgb(238 246 241 / 18%);font-size:28px}
+.empty{margin-top:26px;padding:34px 20px;border-radius:24px;border:2px dashed rgb(238 246 241 / 16%);text-align:center;font-size:28px;line-height:1.4;color:#B7C9C0}
+.ring{width:300px;height:300px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;font-weight:800;letter-spacing:-.04em}
+.q{display:flex;align-items:center;gap:18px;padding:22px 34px 22px 22px;border-radius:999px;font-size:42px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.q b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:34px}
+.pcard{left:110px;width:860px;padding:36px;border-radius:40px;display:grid;grid-template-columns:1fr 220px;gap:30px;align-items:center}
+.row{left:90px;width:900px;min-height:124px;padding:22px 30px;border-radius:30px;display:grid;grid-template-columns:72px 1fr;gap:26px;align-items:center}
+.row b{display:grid;place-items:center;width:72px;height:72px;border-radius:22px;font-size:32px;font-weight:800}
+.row b svg{width:36px;height:36px;stroke:#06130F}
+.row strong{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.row span{display:block;margin-top:4px;font-size:26px;font-weight:600;color:#B7C9C0}
+.row.off{opacity:.35}
+.node{width:300px;padding:26px 24px;border-radius:30px;text-align:center}
+.node b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:20px;font-size:30px;font-weight:800}
+.node strong{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.vline{position:absolute;left:125px;width:4px;border-radius:2px;background:rgb(238 246 241 / 12%)}
+.vline span,.hline span{position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,#7FF2C6,#D8F46A);box-shadow:0 0 18px #7FF2C6}
+.vline span{transform-origin:top}
+.hline{position:absolute;height:4px;border-radius:2px;background:rgb(238 246 241 / 12%)}
+.hline span{transform-origin:left;background:linear-gradient(90deg,#7FF2C6,#D8F46A)}
+.notif{left:110px;width:860px;padding:26px 30px;border-radius:32px;display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:center}
+.wa{display:grid;place-items:center;width:76px;height:76px;border-radius:22px;background:#25D366}
+.wa svg{width:44px;height:44px;fill:#fff}
+.notif strong{display:block;font-size:30px;font-weight:800}
+.notif span{display:block;font-size:28px;color:#C3D3CB;line-height:1.35}
+.pills{left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:0 40px}
+.pill{display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font-size:32px;font-weight:800;background:rgb(255 255 255 / 6%);border:1px solid rgb(127 242 198 / 30%)}
+.pill svg{width:32px;height:32px;stroke:#D8F46A}
+.cta{left:0;right:0;text-align:center}
+.cta a{display:inline-flex;align-items:center;gap:22px;padding:30px 32px 30px 48px;border-radius:999px;font-size:46px;font-weight:800;letter-spacing:-.01em;box-shadow:0 20px 60px -14px rgb(185 242 122 / 65%)}
+.cta a i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#06130F;color:#D8F46A;font-style:normal;font-size:36px}
+.endbrand{left:0;right:0;text-align:center}
+.endbrand b{display:block;font-size:56px;font-weight:800;letter-spacing:.18em}
+.endbrand span{display:block;margin-top:4px;font-size:34px;font-weight:600;letter-spacing:.3em;color:#B7C9C0}
+
+.subs{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center}
+.subs span{max-width:980px;padding:12px 28px;border-radius:18px;background:rgb(3 10 8 / 76%);border:1px solid rgb(238 246 241 / 8%);font-size:40px;font-weight:700;line-height:1.3;text-align:center;opacity:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FBF8A"/><stop offset="1" stop-color="#0B6E52"/></linearGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8F46A"/><stop offset="1" stop-color="#7FF2C6"/></linearGradient>
+<symbol id="logoSym" viewBox="0 0 338 351">__LOGO_PATHS__</symbol>
+<symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke-width="2"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="watermark" style="top:__WMTOP__px">__LOGO_SVG__</div>
+
+  <div id="safe">
+    <div class="abs brandrow" data-at="0.1" data-anim="fade"><svg viewBox="0 0 338 351"><use href="#logoSym"/></svg><b>METODO<span>NUTRIZIONE</span></b></div>
+
+    <!-- ===================== LEAD 1 · PASSAPAROLA ===================== -->
+    <div class="ad" id="ad-lead1-passaparola">
+      <section class="scene" data-seg="hook">
+        <div class="abs logo" data-logo="0.2" style="left:465px;top:120px;width:150px;height:156px">__LOGO_SVG__</div>
+        <h1 class="abs cx h h96 kin" data-kin="0.45" data-step="0.1" style="top:330px">La tua agenda dipende ancora dal <em>passaparola?</em></h1>
+      </section>
+      <section class="scene" data-seg="prob">
+        <div class="abs cx" data-at="prob.0-0.4" data-anim="rise" style="top:100px"><span class="kicker">Ti suona familiare?</span></div>
+        <div class="abs chart glass" data-at="prob.0-0.3" data-anim="rise" style="top:190px">
+          <p class="abs" style="left:40px;top:34px;font-size:32px;font-weight:800">Prenotazioni per mese</p>
+          <p class="abs muted" style="left:40px;top:80px;font-size:26px">Mesi pieni, mesi vuoti</p>
+          <div class="bars" data-fx="bars" data-from="prob.0-0.1"></div>
+          <div class="months"><span>G</span><span>F</span><span>M</span><span>A</span><span>M</span><span>G</span><span>L</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        </div>
+      </section>
+      <section class="scene" data-seg="causa">
+        <h2 class="abs cx h h84 kin" data-kin="causa.0-0.2" data-step="0.09" style="top:120px">Non è la tua <em>competenza.</em></h2>
+        <div class="abs pcard glass" data-at="causa.0~profilo" data-anim="rise" style="top:430px">
+          <div class="blur"><div style="display:flex;align-items:center;gap:18px"><div class="av" style="width:96px;height:96px"></div><div style="flex:1;display:grid;gap:12px"><div class="ln" style="width:85%"></div><div class="ln" style="width:55%"></div></div></div><div style="display:grid;gap:12px;margin-top:26px"><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div></div>
+          <div class="abs ring" data-fx="ring" data-from="causa.0~primi" style="position:relative;width:200px;height:200px;margin-left:10px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgb(238 246 241 / 12%)" stroke-width="7"/><circle class="rc" cx="50" cy="50" r="44" fill="none" stroke="url(#gL)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5"/></svg><div class="num" style="font-size:72px">3s</div></div>
+        </div>
+        <p class="abs cx" data-at="causa.0~primi" data-anim="rise" style="top:770px;font-size:34px;font-weight:700;color:#B7C9C0">Conta cosa comunica il profilo nei primi secondi</p>
+      </section>
+      <section class="scene" data-seg="offerta">
+        <div class="abs cx" data-at="offerta.0-0.4" data-anim="rise" style="top:100px"><span class="kicker">Si parte da qui</span></div>
+        <h2 class="abs cx h h76 kin" data-kin="offerta.0-0.2" data-step="0.08" style="top:170px">Un'analisi <em>gratuita</em> del tuo profilo.</h2>
+        <div class="abs row glass" data-at="offerta.0~profilo" data-anim="left" style="top:420px"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Revisione del profilo</strong><span>cosa vede un paziente nei primi secondi</span></div></div>
+        <div class="abs row glass" data-at="offerta.0~tre" data-anim="left" style="top:566px"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>3 interventi prioritari</strong><span>in ordine di importanza</span></div></div>
+        <div class="abs row glass" data-at="offerta.0~senza" data-anim="left" style="top:712px"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Applicabili anche senza di noi</strong></div></div>
+      </section>
+      <section class="scene" data-seg="cta">
+        <h2 class="abs cx h h84 kin" data-kin="cta.0-0.2" data-step="0.09" style="top:110px">Gratuita. <em>Senza impegno.</em></h2>
+        <div class="abs notif glass" data-at="cta.0~whatsapp" data-anim="pop" style="top:360px"><span class="wa"><svg><use href="#wa"/></svg></span><div><strong>Metodo Nutrizione</strong><span>Ciao! Abbiamo ricevuto la tua richiesta.</span></div></div>
+        <div class="abs pills" data-at="cta.0~48" data-anim="pop" style="top:560px"><span class="pill"><svg><use href="#clock"/></svg>Risposta entro 48 ore lavorative</span></div>
+        <div class="abs cta" data-at="cta.0+0.2" data-anim="pop" style="top:690px"><a class="grad">Richiedi l'analisi <i data-fx="bounce">↓</i></a></div>
+      </section>
+      <section class="scene" data-seg="fine" data-end="lead"></section>
+    </div>
+
+    <!-- ===================== LEAD 2 · TRE SECONDI ===================== -->
+    <div class="ad" id="ad-lead2-tre-secondi">
+      <section class="scene" data-seg="hook">
+        <div class="abs ring" data-at="0.2" data-anim="pop" data-fx="ring" data-from="hook.0~tre" style="left:390px;top:110px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgb(238 246 241 / 12%)" stroke-width="6"/><circle class="rc" cx="50" cy="50" r="44" fill="none" stroke="url(#gL)" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5"/></svg><div class="num">3s</div></div>
+        <h1 class="abs cx h h84 kin" data-kin="0.4" data-step="0.09" style="top:470px">Chi ti trova su Instagram decide in <em>3 secondi.</em></h1>
+      </section>
+      <section class="scene" data-seg="domande">
+        <div class="phone blur" data-at="domande.0-0.3" data-anim="rise" style="left:80px;top:150px">
+          <div class="screen"><div class="ph-head"><div class="av"></div><div style="flex:1;display:grid;gap:10px"><div class="ln" style="width:80%"></div><div class="ln" style="width:50%"></div></div></div><div class="lines"><div class="ln"></div><div class="ln" style="width:75%"></div></div><div class="grid9" data-fx="grid"></div></div>
+        </div>
+        <div class="abs q glass" data-at="domande.0~chi sei" data-anim="pop" style="left:430px;top:220px"><b class="grad">?</b>Chi sei?</div>
+        <div class="abs q glass" data-at="domande.0~per chi" data-anim="pop" style="left:430px;top:390px"><b class="grad">?</b>Per chi lavori?</div>
+        <div class="abs q glass" data-at="domande.0~come si" data-anim="pop" style="left:430px;top:560px"><b class="grad">?</b>Come si prenota?</div>
+      </section>
+      <section class="scene" data-seg="swipe">
+        <h2 class="abs cx h h84 kin" data-kin="swipe.0-0.2" data-step="0.09" style="top:100px">Se non lo capisce, <em>passa oltre.</em></h2>
+        <div class="phone sm blur" data-fx="swipe" data-from="swipe.0~passa" data-dir="out" style="left:410px;top:340px">
+          <div class="screen"><div class="ph-head"><div class="av"></div><div style="flex:1;display:grid;gap:10px"><div class="ln" style="width:80%"></div><div class="ln" style="width:50%"></div></div></div><div class="lines"><div class="ln"></div><div class="ln" style="width:75%"></div></div><div class="grid9" data-fx="grid"></div></div>
+        </div>
+        <div class="phone sm" data-fx="swipe" data-from="swipe.0~passa" data-dir="in" style="left:410px;top:340px">
+          <div class="screen"><div class="ph-head"><div class="av b"></div><div style="flex:1;display:grid;gap:10px"><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div></div></div><div class="lines"><div class="ln"></div><div class="ln" style="width:65%"></div></div><div class="grid9" data-fx="grid" data-alt="1"></div></div>
+        </div>
+      </section>
+      <section class="scene" data-seg="offerta">
+        <div class="abs cx" data-at="offerta.0-0.4" data-anim="rise" style="top:100px"><span class="kicker">Analisi gratuita</span></div>
+        <h2 class="abs cx h h76 kin" data-kin="offerta.0-0.2" data-step="0.08" style="top:170px">Ti mostriamo cosa <em>cambiare per primo.</em></h2>
+        <div class="abs row glass" data-at="offerta.0~cosa vede" data-anim="left" style="top:470px"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Cosa vede un paziente</strong><span>nei primi secondi sul tuo profilo</span></div></div>
+        <div class="abs row glass" data-at="offerta.0~cambiare" data-anim="left" style="top:616px"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Cosa cambiare per primo</strong><span>3 interventi prioritari</span></div></div>
+      </section>
+      <section class="scene" data-seg="cta">
+        <h2 class="abs cx h h84 kin" data-kin="cta.0-0.2" data-step="0.09" style="top:120px">Nessun pagamento. <em>Nessun impegno.</em></h2>
+        <div class="abs pills" data-at="cta.0+0.6" data-anim="pop" style="top:430px"><span class="pill"><svg><use href="#chk"/></svg>Gratuita</span><span class="pill"><svg><use href="#clock"/></svg>Risposta in 48 ore</span></div>
+        <div class="abs cta" data-at="cta.0~richiedila" data-anim="pop" style="top:600px"><a class="grad">Richiedi l'analisi <i data-fx="bounce">↓</i></a></div>
+      </section>
+      <section class="scene" data-seg="fine" data-end="lead"></section>
+    </div>
+
+    <!-- ===================== LEAD 3 · LIKE ===================== -->
+    <div class="ad" id="ad-lead3-like">
+      <section class="scene" data-seg="hook">
+        <h1 class="abs cx h h84 kin" data-kin="0.35" data-step="0.09" style="top:90px">Tanti like, ma <em>pochi messaggi?</em></h1>
+        <div class="phone sm" data-at="0.3" data-anim="rise" style="left:90px;top:330px">
+          <div class="screen"><div class="ph-head" style="padding:20px 16px"><div class="av" style="width:48px;height:48px"></div><div style="flex:1;display:grid;gap:9px"><div class="ln" style="width:70%"></div><div class="ln" style="width:40%"></div></div></div><div class="post-img"></div><div class="post-bar"><svg class="heart"><use href="#hrt"/></svg><span data-fx="likes" data-from="hook.0-0.2">0</span><span class="muted" style="font-weight:600;font-size:20px">Mi piace</span></div><div class="lines" style="padding-top:4px"><div class="ln"></div><div class="ln" style="width:70%"></div></div><div data-fx="hearts" data-from="hook.0-0.2"></div></div>
+        </div>
+        <div class="abs inbox glass" data-at="hook.0~pochi" data-anim="pop" style="left:420px;top:440px">
+          <h3>Messaggi <span class="zero">0</span></h3>
+          <div class="empty">Nessuna richiesta<br>di prenotazione</div>
+        </div>
+      </section>
+      <section class="scene" data-seg="perche">
+        <h2 class="abs cx h h76 kin" data-kin="perche.0~mentre" data-step="0.08" style="top:100px">Chi vorrebbe prenotare <em>non trova la strada.</em></h2>
+        <div class="abs node glass" data-at="perche.0-0.2" data-anim="pop" style="left:40px;top:480px"><b style="background:rgb(255 255 255 / 8%)">1</b><strong>Profilo</strong></div>
+        <div class="abs node glass" data-at="perche.0~mentre" data-anim="pop" style="left:390px;top:480px"><b style="background:rgb(255 255 255 / 8%)">2</b><strong>Messaggio</strong></div>
+        <div class="abs node glass" data-at="perche.0~prenotare" data-anim="pop" style="left:740px;top:480px;border-style:dashed;border-color:rgb(238 246 241 / 22%);background:transparent;box-shadow:none;color:#7E948A"><b style="background:transparent;border:2px dashed rgb(238 246 241 / 22%)">?</b><strong>Prenotazione</strong></div>
+        <div class="hline" style="left:340px;top:578px;width:50px"><span data-fx="line" data-from="perche.0~mentre" data-to="perche.0~mentre+0.5"></span></div>
+        <div class="abs" data-at="perche.0~strada" data-anim="pop" style="left:690px;top:550px;width:50px;text-align:center;font-size:52px;font-weight:900;color:#FF8A9B">✕</div>
+      </section>
+      <section class="scene" data-seg="metodo">
+        <div class="abs cx" data-at="metodo.0-0.4" data-anim="rise" style="top:100px"><span class="kicker">Noi colleghiamo tutto</span></div>
+        <div class="vline" style="top:240px;height:520px"><span data-fx="line" data-axis="y" data-from="metodo.0~profilo" data-to="metodo.0~prenotazione+0.3"></span></div>
+        <div class="abs row solid glass" data-at="metodo.0~profilo" data-anim="left" style="top:180px"><b class="grad">1</b><div><strong>Profilo</strong></div></div>
+        <div class="abs row solid glass" data-at="metodo.0~contenuti" data-anim="left" style="top:330px"><b class="grad">2</b><div><strong>Contenuti</strong></div></div>
+        <div class="abs row solid glass" data-at="metodo.0~percorso" data-anim="left" style="top:480px"><b class="grad">3</b><div><strong>Percorso di contatto</strong></div></div>
+        <div class="abs row solid glass" data-at="metodo.0~prenotazione" data-anim="left" style="top:630px;border-color:rgb(216 244 106 / 60%)"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Prenotazione</strong></div></div>
+      </section>
+      <section class="scene" data-seg="cta">
+        <h2 class="abs cx h h84 kin" data-kin="cta.0-0.2" data-step="0.09" style="top:110px">Inizia dall'analisi <em>gratuita.</em></h2>
+        <div class="abs notif glass" data-at="cta.0~whatsapp" data-anim="pop" style="top:360px"><span class="wa"><svg><use href="#wa"/></svg></span><div><strong>Metodo Nutrizione</strong><span>Ciao! Abbiamo ricevuto la tua richiesta.</span></div></div>
+        <div class="abs pills" data-at="cta.0~48" data-anim="pop" style="top:560px"><span class="pill"><svg><use href="#clock"/></svg>Risposta entro 48 ore lavorative</span></div>
+        <div class="abs cta" data-at="cta.0+0.3" data-anim="pop" style="top:690px"><a class="grad">Richiedi l'analisi <i data-fx="bounce">↓</i></a></div>
+      </section>
+      <section class="scene" data-seg="fine" data-end="lead"></section>
+    </div>
+
+    <!-- ===================== TRAFFICO · QUATTRO COSE ===================== -->
+    <div class="ad" id="ad-traffico-quattro-cose">
+      <section class="scene" data-seg="hook">
+        <div class="abs cx" data-at="0.2" data-anim="rise" style="top:110px"><span class="kicker">Per nutrizionisti</span></div>
+        <h1 class="abs cx h h96 kin" data-kin="0.4" data-step="0.09" style="top:200px">4 cose che il tuo profilo deve dire in <em>pochi secondi.</em></h1>
+      </section>
+      <section class="scene" data-seg="lista">
+        <div class="vline" style="top:220px;height:480px"><span data-fx="line" data-axis="y" data-from="lista.0" data-to="lista.0~come si+0.4"></span></div>
+        <div class="abs row solid glass" data-at="lista.0-0.1" data-anim="left" style="top:150px"><b class="grad">1</b><div><strong>Chi sei</strong></div></div>
+        <div class="abs row solid glass" data-at="lista.0~per chi" data-anim="left" style="top:310px"><b class="grad">2</b><div><strong>Per chi lavori</strong></div></div>
+        <div class="abs row solid glass" data-at="lista.0~come lavori" data-anim="left" style="top:470px"><b class="grad">3</b><div><strong>Come lavori</strong><span>i tuoi percorsi</span></div></div>
+        <div class="abs row solid glass" data-at="lista.0~come si" data-anim="left" style="top:630px"><b class="grad">4</b><div><strong>Come si prenota</strong></div></div>
+      </section>
+      <section class="scene" data-seg="ponte">
+        <h2 class="abs cx h h84 kin" data-kin="ponte.0-0.2" data-step="0.09" style="top:110px">Se ne manca una, <em>le richieste si perdono.</em></h2>
+        <div class="abs pills" data-at="ponte.0-0.1" data-anim="rise" style="top:520px;display:grid;grid-template-columns:repeat(2,380px);justify-content:center;gap:20px">
+          <span class="pill">Chi sei</span><span class="pill">Per chi lavori</span><span class="pill" data-fx="lost" data-from="ponte.0~manca">Come lavori</span><span class="pill">Come si prenota</span>
+        </div>
+      </section>
+      <section class="scene" data-seg="cta">
+        <h2 class="abs cx h h84 kin" data-kin="cta.0-0.2" data-step="0.09" style="top:150px">Scopri <em>come lavoriamo.</em></h2>
+        <p class="abs cx" data-at="cta.0~nutrizionisti" data-anim="rise" style="top:420px;font-size:38px;font-weight:700;color:#B7C9C0">Profilo, contenuti e percorso di contatto,<br>pensati solo per nutrizionisti.</p>
+        <div class="abs cta" data-at="cta.0~sito" data-anim="pop" style="top:640px"><a class="grad">Scopri di più <i data-fx="bounce">↓</i></a></div>
+      </section>
+      <section class="scene" data-seg="fine" data-end="traffico"></section>
+    </div>
+
+    <!-- chiusura (copiata nella scena "fine" dell'ad scelta) -->
+    <template id="end-lead">
+      <div class="abs logo" data-logo="fine.0" style="left:430px;top:110px;width:220px;height:229px">__LOGO_SVG__</div>
+      <div class="abs endbrand" data-at="fine.0+0.5" data-anim="rise" style="top:390px"><b>METODO</b><span>NUTRIZIONE</span></div>
+      <p class="abs cx" data-at="fine.0+0.8" data-anim="rise" style="top:560px;font-size:40px;font-weight:800">Analisi gratuita del tuo profilo</p>
+      <div class="abs cta" data-at="fine.0+1.1" data-anim="pop" style="top:670px"><a class="grad">Richiedi l'analisi <i data-fx="bounce">↓</i></a></div>
+    </template>
+    <template id="end-traffico">
+      <div class="abs logo" data-logo="fine.0" style="left:430px;top:110px;width:220px;height:229px">__LOGO_SVG__</div>
+      <div class="abs endbrand" data-at="fine.0+0.5" data-anim="rise" style="top:390px"><b>METODO</b><span>NUTRIZIONE</span></div>
+      <p class="abs cx" data-at="fine.0+0.8" data-anim="rise" style="top:560px;font-size:40px;font-weight:800">Marketing solo per nutrizionisti</p>
+      <div class="abs cta" data-at="fine.0+1.1" data-anim="pop" style="top:670px"><a class="grad">Scopri di più <i data-fx="bounce">↓</i></a></div>
+    </template>
+
+    <div class="subs"><span id="sub"></span></div>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+const AD = '__AD__';
+const CUES = __CUES__;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const E = {
+  out: x => 1 - Math.pow(1 - x, 3),
+  inOut: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+};
+const prog = (t, a, d) => clamp((t - a) / d);
+const ANTICIPO = 0.25;
+
+/* tiene solo l'ad scelta */
+document.querySelectorAll('.ad').forEach(el => { if (el.id !== 'ad-' + AD) el.remove(); });
+const AD_EL = document.getElementById('ad-' + AD);
+if (!AD_EL) throw new Error('ad sconosciuta: ' + AD);
+AD_EL.querySelectorAll('[data-end]').forEach(s => s.appendChild(document.getElementById('end-' + s.dataset.end).content.cloneNode(true)));
+document.querySelectorAll('template').forEach(t => t.remove());
+
+/* tempi: "seg.i", "seg.i~parola", "seg.i+0.3", numeri assoluti */
+const cueOf = (seg, i) => CUES.cues.find(c => c.seg === seg && c.i === i);
+const lastCue = () => CUES.cues[CUES.cues.length - 1];
+const fineStart = () => lastCue().end + 0.35;
+const segStart = seg => seg === 'fine' ? fineStart() : CUES.cues.find(c => c.seg === seg).start;
+function T(expr) {
+  if (typeof expr === 'number') return expr;
+  if (/^-?[\d.]+$/.test(expr)) return parseFloat(expr);
+  const m = expr.match(/^([a-z]+)\.(\d+)(?:~([^+\-@]+))?(?:@([\d.]+))?(?:([+\-])([\d.]+))?$/i);
+  if (!m) throw new Error('tempo non valido: ' + expr);
+  const [, seg, i, word, frac, sign, off] = m;
+  let t;
+  if (seg === 'fine') t = fineStart();
+  else {
+    const c = cueOf(seg, +i); if (!c) throw new Error('cue mancante: ' + expr);
+    t = c.start; const dur = c.end - c.start;
+    if (word) { const idx = c.text.toLowerCase().indexOf(word.toLowerCase()); if (idx < 0) throw new Error('parola non trovata: ' + expr); t += dur * idx / c.text.length - ANTICIPO; }
+    if (frac) t += dur * parseFloat(frac);
+  }
+  if (sign) t += (sign === '+' ? 1 : -1) * parseFloat(off);
+  return t;
+}
+
+const segOrder = [...new Set(CUES.cues.map(c => c.seg)), 'fine'];
+const scenes = segOrder.map((id, k) => {
+  const el = AD_EL.querySelector(`.scene[data-seg="${id}"]`);
+  if (!el) throw new Error('scena mancante: ' + id);
+  return { el, a: k === 0 ? 0 : segStart(id) - 0.4, b: k === segOrder.length - 1 ? 1e9 : segStart(segOrder[k + 1]) - 0.4 };
+});
+
+document.querySelectorAll('.kin').forEach(el => {
+  const base = T(el.dataset.kin), step = parseFloat(el.dataset.step || '0.1');
+  let n = 0;
+  const wrap = (text, accent) => text.split(/(\s+)/).map(w => {
+    if (!w.trim()) return w;
+    return `<span class="w"><span data-at="${(base + step * n++).toFixed(3)}" data-anim="word"${accent ? ' class="accent"' : ''}>${w}</span></span>`;
+  }).join('');
+  el.innerHTML = [...el.childNodes].map(nd => nd.nodeType === 3 ? wrap(nd.textContent, false) : nd.tagName === 'EM' ? wrap(nd.textContent, true) : nd.outerHTML).join('');
+});
+
+const anims = [...document.querySelectorAll('[data-at]')].map(el => ({ el, at: T(el.dataset.at), kind: el.dataset.anim || 'rise' }));
+
+const logos = [...document.querySelectorAll('[data-logo]')].map(el => ({
+  el, at: T(el.dataset.logo),
+  leaves: [...el.querySelectorAll('.leaf')].map((g, k) => { const bb = g.getBBox(); const cx = bb.x + bb.width / 2 - 169, cy = bb.y + bb.height / 2 - 175; const l = Math.hypot(cx, cy) || 1; return { g, dx: cx / l, dy: cy / l, spin: [28, -36, 40, -30][k % 4] }; })
+}));
+
+/* effetti */
+const fx = [...AD_EL.querySelectorAll('[data-fx]')].map(el => ({ el, kind: el.dataset.fx, from: el.dataset.from ? T(el.dataset.from) : 0, to: el.dataset.to ? T(el.dataset.to) : null }));
+const H = [.86, .3, .62, .95, .24, .5, .18, .74, .34, .9, .4, .56];
+fx.filter(f => f.kind === 'bars').forEach(f => { f.bars = H.map(h => { const b = document.createElement('div'); b.className = 'bar' + (h < .45 ? ' low' : ''); b.style.height = (h * 100) + '%'; f.el.appendChild(b); return b; }); });
+fx.filter(f => f.kind === 'grid').forEach(f => { (f.el.dataset.alt ? ['#5E7DD6', '#8D7BD8', '#47609E', '#B98AE8', '#6A86C9', '#9A8FE0', '#3F5590', '#C2A3EE', '#5872B8'] : ['#2E6B56', '#4C8F5E', '#1D4A3E', '#7FA35A', '#2A5C4C', '#5E9E7A', '#386B4A', '#8CB86A', '#24584A']).forEach(c => { const i = document.createElement('i'); i.style.background = c; f.el.appendChild(i); }); });
+fx.filter(f => f.kind === 'hearts').forEach(f => { f.hearts = Array.from({ length: 12 }, (_, k) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'fheart'); s.innerHTML = '<use href="#hrt"/>'; f.el.appendChild(s); return { s, x: 20 + (k * 47) % 200, d: k * .22, sw: (k % 2 ? 1 : -1) * (8 + k % 5 * 4) }; }); });
+
+/* sottotitoli */
+const subs = [];
+CUES.cues.forEach(c => {
+  const words = c.text.split(' '); const parts = []; let cur = '';
+  words.forEach(w => { const nx = cur ? cur + ' ' + w : w; if (nx.length > 36 && cur) { parts.push(cur); cur = w; } else cur = nx; if (/[,:;.?!…]$/.test(w) && cur.length > 18) { parts.push(cur); cur = ''; } });
+  if (cur) parts.push(cur);
+  const total = parts.reduce((s, p) => s + p.length, 0); let t = c.start;
+  parts.forEach((p, k) => { const d = (c.end - c.start) * p.length / total; subs.push({ text: p, a: t, b: k === parts.length - 1 ? c.end + 0.2 : t + d }); t += d; });
+});
+const subEl = document.getElementById('sub');
+const blobs = [...document.querySelectorAll('.blob')];
+
+window.seek = function (t) {
+  blobs[0].style.transform = `translate3d(${-110 + Math.sin(t * .3) * 160}px,${-250 + Math.cos(t * .23) * 120}px,0)`;
+  blobs[1].style.transform = `translate3d(${-300 + Math.sin(t * .21 + 1) * 140}px,${__H__ * .55 + Math.cos(t * .25) * 110}px,0)`;
+  blobs[2].style.transform = `translate3d(${520 + Math.cos(t * .19) * 120}px,${__H__ * .35 + Math.sin(t * .24 + 2) * 120}px,0)`;
+
+  scenes.forEach(s => { const o = Math.min(prog(t, s.a, .4), 1 - prog(t, s.b, .4)); s.el.style.opacity = o.toFixed(3); s.el.style.visibility = o > 0 ? 'visible' : 'hidden'; });
+
+  anims.forEach(({ el, at, kind }) => {
+    const p = prog(t, at, kind === 'word' ? .6 : .55), e = E.out(p);
+    let o = kind === 'word' ? 1 : e, tr = '';
+    if (kind === 'rise') tr = `translate3d(0,${(1 - e) * 44}px,0)`;
+    else if (kind === 'left') tr = `translate3d(${(1 - e) * -70}px,0,0)`;
+    else if (kind === 'pop') { tr = `scale(${.7 + .3 * E.back(prog(t, at, .55))})`; o = clamp(p * 2.2); }
+    else if (kind === 'word') tr = `translate3d(0,${(1 - e) * 110}%,0)`;
+    else if (kind === 'fade') tr = '';
+    el.style.opacity = (t < at ? 0 : o).toFixed(3);
+    if (!el.dataset.fx || el.dataset.fx === 'ring') el.style.transform = tr;
+  });
+
+  logos.forEach(({ el, at, leaves }) => {
+    const p = E.out(prog(t, at, 1.4));
+    el.style.opacity = clamp((t - at) / .45).toFixed(3);
+    el.style.transform = `translateY(${Math.sin(t * .9) * 6}px)`;
+    leaves.forEach(L => { const k = 1 - p; L.g.style.transform = `translate(${L.dx * 120 * k}px,${L.dy * 120 * k}px) rotate(${L.spin * k}deg) scale(${1 - .3 * k})`; });
+  });
+
+  fx.forEach(f => {
+    const { el, kind, from, to } = f;
+    if (kind === 'bars') f.bars.forEach((b, k) => { b.style.transform = `scaleY(${E.out(prog(t, from + k * .07, .6)).toFixed(3)})`; });
+    else if (kind === 'ring') { const rp = prog(t, from + .2, 3); el.querySelector('.rc').setAttribute('stroke-dashoffset', (276.5 * rp).toFixed(1)); el.querySelector('.num').textContent = Math.max(0, Math.ceil(3 - rp * 3 - 1e-6)) + 's'; }
+    else if (kind === 'likes') el.textContent = Math.round(287 * E.out(prog(t, from, 2.2)));
+    else if (kind === 'hearts') f.hearts.forEach(h => { const p = prog(t, from + h.d, 1.7); h.s.style.opacity = (p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0).toFixed(3); h.s.style.transform = `translate(${h.x + Math.sin(p * 6) * h.sw}px,${470 - p * 400}px) scale(${.6 + p * .5})`; });
+    else if (kind === 'line') { const p = E.inOut(prog(t, from, Math.max(.3, (to ?? from + .6) - from))); el.style.transform = el.dataset.axis === 'y' ? `scaleY(${p.toFixed(3)})` : `scaleX(${p.toFixed(3)})`; }
+    else if (kind === 'swipe') {
+      const p = E.inOut(prog(t, from, .8));
+      const appear = clamp((t - (from - 2.2)) / .4);
+      if (el.dataset.dir === 'out') { el.style.opacity = (appear * (1 - p)).toFixed(3); el.style.transform = `translateX(${-p * 700}px) rotate(${-p * 14}deg)`; }
+      else { el.style.opacity = p.toFixed(3); el.style.transform = `translateX(${(1 - p) * 700}px) rotate(${(1 - p) * 14}deg)`; }
+    }
+    else if (kind === 'lost') { const p = prog(t, from, .5); el.style.opacity = (1 - .7 * p).toFixed(3); el.style.borderColor = p > .5 ? 'rgb(255 138 155 / 70%)' : ''; el.style.textDecoration = p > .5 ? 'line-through' : 'none'; }
+    else if (kind === 'bounce') el.style.transform = `translateY(${Math.abs(Math.sin(t * 3.2)) * 8}px)`;
+  });
+
+  const s = subs.find(s => t >= s.a && t < s.b);
+  if (s) { subEl.textContent = s.text; subEl.style.opacity = Math.min(prog(t, s.a, .1), 1 - prog(t, s.b - .08, .08)).toFixed(3); }
+  else subEl.style.opacity = 0;
+};
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>

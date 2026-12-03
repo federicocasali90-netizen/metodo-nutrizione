@@ -1,6 +1,6 @@
 """Voce provvisoria della VSL e tempi di ogni frase.
 
-Uso:  python tts.py <cartella_modello_coqui> <cartella_output>
+Uso:  python tts.py <cartella_modello_coqui> <cartella_output> [script.json]
 Genera <output>/voce.wav e <output>/cues.json (inizio e fine di ogni frase),
 che render.js usa per sincronizzare grafiche e sottotitoli.
 Quando c'è la voce vera, cues.json va rifatto sui tempi della registrazione.
@@ -25,7 +25,10 @@ GAP_SEG = 0.55     # pausa tra segmenti
 SPEED = 0.72       # length_scale del modello: sotto 1 parla più veloce
 TAIL = 3.2         # chiusura dopo l'ultima frase
 
-script = json.loads((HERE / "script.json").read_text(encoding="utf-8"))
+script = json.loads(Path(sys.argv[3] if len(sys.argv) > 3 else HERE / "script.json").read_text(encoding="utf-8"))
+# lo script può cambiare i tempi: {"timing": {"lead_in": 0.6, "tail": 2.5, ...}}
+tm = script.get("timing", {})
+LEAD_IN, GAP_SENT, GAP_SEG, TAIL = tm.get("lead_in", LEAD_IN), tm.get("gap_sent", GAP_SENT), tm.get("gap_seg", GAP_SEG), tm.get("tail", TAIL)
 tts = TTS(model_path=str(model_dir / "model_file.pth"), config_path=str(model_dir / "config.json"), progress_bar=False)
 sr = tts.synthesizer.output_sample_rate
 tts.synthesizer.tts_model.length_scale = SPEED

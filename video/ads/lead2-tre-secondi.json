@@ -1,0 +1,53 @@
+{
+ "ad": "lead2-tre-secondi",
+ "timing": {
+  "lead_in": 0.8,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Chi ti trova su Instagram decide in tre secondi.",
+     "say": "Chi ti trova su instagram decide in tre secondi."
+    }
+   ]
+  },
+  {
+   "id": "domande",
+   "sentences": [
+    {
+     "text": "In quei secondi deve capire chi sei, per chi lavori e come si prenota.",
+     "say": "In quei secondi deve capire chi sei, per chi lavori, e come si prenota."
+    }
+   ]
+  },
+  {
+   "id": "swipe",
+   "sentences": [
+    {
+     "text": "Se non lo capisce, passa al profilo successivo, anche se il tuo lavoro è ottimo."
+    }
+   ]
+  },
+  {
+   "id": "offerta",
+   "sentences": [
+    {
+     "text": "Con l'analisi gratuita ti mostriamo cosa vede un paziente nei primi secondi e cosa cambiare per primo."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Nessun pagamento, nessun impegno: richiedila qui sotto."
+    }
+   ]
+  }
+ ]
+}

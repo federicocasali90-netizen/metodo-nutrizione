@@ -25,6 +25,23 @@ node render.js --cues out/cues.json --preview 5,20,40 --dir out/anteprime   # fo
 
 Opzioni di `render.js`: `--nosubs` (senza sottotitoli), `--workers 3`, `--fps 30`, `--fake` (tempi stimati, senza voce).
 
+## Ads (Meta)
+
+Quattro ads nello stile della VSL: tre lead (`lead1-passaparola`, `lead2-tre-secondi`, `lead3-like`) e una traffico (`traffico-quattro-cose`).
+Testi in `ads/<id>.json`, scene in `ads/ads.html` (un solo file, mostra solo la scena dell'ad richiesta). Testi delle inserzioni in `../documenti/ads-meta.md`.
+
+Formati: `9x16` (1080x1920, Reels e Storie) e `4x5` (1080x1350, feed). Il contenuto sta in un riquadro sicuro 1080x1000, lontano dalle zone coperte dall'interfaccia di Instagram.
+
+```bash
+python tts.py <cartella-modello-coqui> out/ads/lead1-passaparola ads/lead1-passaparola.json
+node render.js --page ads/ads.html --ad lead1-passaparola --format 9x16 \
+  --cues out/ads/lead1-passaparola/cues.json --audio out/ads/lead1-passaparola/voce.wav \
+  --out out/ads/lead1-passaparola-9x16.mp4
+python3 srt.py out/ads/lead1-passaparola/cues.json out/ads/lead1-passaparola.srt
+```
+
+Per le anteprime: `--preview 2,8,15 --dir out/anteprime-ads` al posto di `--audio`/`--out`.
+
 ## Sostituire la voce provvisoria con quella vera
 
 1. Registra lo script di `script.json` frase per frase, lasciando circa un secondo di silenzio tra una frase e l'altra. Telefono vicino alla bocca, stanza silenziosa.
