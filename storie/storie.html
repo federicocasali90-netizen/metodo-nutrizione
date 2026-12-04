@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url('__MANROPE__') format('woff2');font-weight:400 800}
+@font-face{font-family:'DM Serif';src:url('__DMSERIF_I__') format('woff2');font-style:italic}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050D0B}
+p,h1,h2,h3,figure,blockquote{margin:0}
+.story{position:absolute;inset:0;display:none;overflow:hidden;font-family:Manrope,sans-serif;font-weight:500;color:#EEF6F1;-webkit-font-smoothing:antialiased;background:#050D0B}
+.story.on{display:block}
+.blob{position:absolute;border-radius:50%}
+.b1{width:1400px;height:1400px;left:-420px;top:-380px;background:radial-gradient(circle,rgb(31 191 138 / 32%),transparent 62%)}
+.b2{width:1100px;height:1100px;left:300px;top:1050px;background:radial-gradient(circle,rgb(216 244 106 / 12%),transparent 62%)}
+.b3{width:900px;height:900px;left:520px;top:520px;background:radial-gradient(circle,rgb(127 242 198 / 12%),transparent 62%)}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgb(0 0 0 / 55%))}
+.wm{position:absolute;left:90px;top:560px;width:900px;height:935px;opacity:.045}
+.wm svg{width:100%;height:100%}
+/* area sicura per le storie: 250px sopra, 320px sotto */
+.safe{position:absolute;left:70px;right:70px;top:250px;bottom:320px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:44px;height:46px}
+.brand b{font-size:22px;font-weight:800;letter-spacing:.2em;line-height:1.15}
+.brand b span{display:block;font-weight:600;color:#B7C9C0}
+.count{font-size:24px;font-weight:800;letter-spacing:.12em;color:#7E948A}
+.kicker{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:90px;padding:10px 22px 10px 16px;border-radius:999px;background:rgb(255 255 255 / 6%);border:1px solid rgb(238 246 241 / 14%);font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7FF2C6}
+.kicker::before{content:"";width:11px;height:11px;border-radius:50%;background:#D8F46A;box-shadow:0 0 14px #D8F46A}
+.h{margin-top:34px;font-weight:800;letter-spacing:-.045em;line-height:1.04;font-size:108px}
+.h.m{font-size:92px}.h.s{font-size:78px}
+em,.accent{font-family:'DM Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;background:linear-gradient(95deg,#7FF2C6 10%,#D8F46A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lead{margin-top:44px;font-size:46px;line-height:1.38;color:#C3D3CB;font-weight:600}
+.lead b{color:#EEF6F1}
+.glass{background:linear-gradient(160deg,rgb(255 255 255 / 8%),rgb(255 255 255 / 3%));border:1px solid rgb(127 242 198 / 26%);box-shadow:0 40px 100px -40px rgb(0 0 0 / 85%),inset 0 1px 0 rgb(255 255 255 / 8%)}
+.grad{background:linear-gradient(110deg,#E2F77E 0%,#B9F27A 45%,#7FF2C6 100%);color:#06130F}
+.rows{display:grid;gap:20px;margin-top:52px}
+.row{min-height:136px;padding:24px 32px;border-radius:30px;display:grid;grid-template-columns:80px 1fr;gap:28px;align-items:center}
+.row b{display:grid;place-items:center;width:80px;height:80px;border-radius:24px;font-size:36px;font-weight:800}
+.row b svg{width:36px;height:36px;stroke:#06130F;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.row b.no{background:rgb(255 138 155 / 16%);border:1px solid rgb(255 138 155 / 45%);color:#FF8A9B;font-size:34px}
+.row strong{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.row span{display:block;margin-top:8px;font-size:32px;font-weight:600;color:#B7C9C0;line-height:1.3}
+.pills{display:flex;flex-wrap:wrap;gap:18px;margin-top:52px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:20px 32px;border-radius:999px;font-size:38px;font-weight:800;background:rgb(255 255 255 / 6%);border:1px solid rgb(127 242 198 / 30%)}
+.pill.off{opacity:.4;text-decoration:line-through;border-color:rgb(255 138 155 / 55%)}
+.big{display:inline-block;margin-top:30px;padding:30px 48px;border-radius:999px;font-size:54px;font-weight:800;letter-spacing:-.02em;line-height:1.15;box-shadow:0 20px 70px -14px rgb(185 242 122 / 60%)}
+.spacer{flex:1}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:32px;font-weight:700;color:#7E948A}
+.foot i{font-style:normal;color:#D8F46A}
+.cta{align-self:center;display:inline-flex;align-items:center;gap:22px;padding:34px 38px 34px 56px;border-radius:999px;font-size:52px;font-weight:800;box-shadow:0 20px 60px -14px rgb(185 242 122 / 65%)}
+.cta i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#06130F;color:#D8F46A;font-style:normal;font-size:36px}
+.note{margin-top:26px;text-align:center;font-size:28px;font-weight:600;color:#B7C9C0}
+.qa{margin-top:48px;padding:48px 48px;border-radius:40px}
+.qa h3{display:flex;gap:22px;align-items:flex-start;font-size:54px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.qa h3 b{flex:none;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;font-size:34px}
+.qa p{margin-top:26px;font-size:42px;line-height:1.42;color:#C3D3CB;font-weight:600}
+.qa p strong{color:#EEF6F1}
+.index{margin-top:56px;display:grid;gap:18px}
+.index div{display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:26px;font-size:40px;font-weight:700;background:rgb(255 255 255 / 4%);border:1px solid rgb(238 246 241 / 10%)}
+.index.tight{gap:12px;margin-top:44px}.index.tight div{padding:18px 26px;font-size:36px}
+.index div b{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:28px}
+.quote{margin-top:44px;padding:48px 50px;border-radius:44px}
+.quote .mk{display:block;height:64px;font-family:'DM Serif',serif;font-style:italic;font-size:160px;line-height:.62;color:#D8F46A}
+.quote blockquote{font-size:39px;font-weight:600;line-height:1.42}
+.quote figcaption{display:flex;align-items:center;gap:22px;margin-top:36px}
+.quote figcaption i{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;font-style:normal;font-size:30px;font-weight:800}
+.quote figcaption strong{display:block;font-size:32px;font-weight:800}
+.quote figcaption span{display:block;font-size:26px;color:#B7C9C0}
+.logo{align-self:center;width:300px;height:312px;margin-top:80px}
+.logo svg{width:100%;height:100%;filter:drop-shadow(0 0 50px rgb(127 242 198 / 45%))}
+.center{text-align:center}
+.center .kicker{align-self:center}
+/* copertine evidenza */
+.cover{background:radial-gradient(circle at 50% 50%,#14382F 0,#0B1F1A 38%,#050D0B 75%)}
+.cover .ring{position:absolute;left:190px;top:610px;width:700px;height:700px;border-radius:50%;border:3px solid rgb(127 242 198 / 35%);box-shadow:0 0 120px -10px rgb(127 242 198 / 30%),inset 0 0 120px -30px rgb(127 242 198 / 25%)}
+.cover .ico{position:absolute;left:340px;top:760px;width:400px;height:400px;display:grid;place-items:center}
+.cover .ico svg{width:100%;height:100%}
+.cover .q{font-family:'DM Serif',serif;font-style:italic;font-size:430px;line-height:1;background:linear-gradient(95deg,#7FF2C6 10%,#D8F46A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:30px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logoSym" viewBox="0 0 338 351">__LOGO_PATHS__</symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FBF8A"/><stop offset="1" stop-color="#0B6E52"/></linearGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8F46A"/><stop offset="1" stop-color="#7FF2C6"/></linearGradient>
+</defs></svg>
+
+<template id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="wm">__LOGO_SVG__</div></template>
+<template id="fx"><div class="grain"></div><div class="vig"></div></template>
+
+<!-- ======================= INIZIA DA QUI ======================= -->
+<section class="story" id="inizia-1" data-set="INIZIA DA QUI" data-n="1">
+  <div class="safe">
+    <div class="kicker">Inizia da qui</div>
+    <h1 class="h">Sei nutrizionista? <em>Parti da qui.</em></h1>
+    <p class="lead">In un minuto: <b>per chi lavoriamo</b>, <b>cosa facciamo</b> e <b>come iniziare</b>, senza impegno.</p>
+    <div class="index">
+      <div><b class="grad">1</b>Per chi lavoriamo</div>
+      <div><b class="grad">2</b>Ti riconosci?</div>
+      <div><b class="grad">3</b>Come lavoriamo</div>
+      <div><b class="grad">4</b>Il primo passo</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="inizia-2" data-set="INIZIA DA QUI" data-n="2">
+  <div class="safe">
+    <div class="kicker">Per chi lavoriamo</div>
+    <h2 class="h">Solo nutrizionisti e <em>biologi nutrizionisti.</em></h2>
+    <p class="lead">Per chi vuole <b>richieste più regolari</b> senza diventare esperto di marketing.</p>
+    <div class="pills"><span class="pill">In studio</span><span class="pill">Online</span><span class="pill">Appena avviati</span><span class="pill">Già avviati</span></div>
+    <p class="lead" style="font-size:40px">Non serve avere già molti follower: l'analisi serve proprio a capire da dove partire nella tua situazione.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="inizia-3" data-set="INIZIA DA QUI" data-n="3">
+  <div class="safe">
+    <div class="kicker">Ti riconosci?</div>
+    <h2 class="h">Tanta competenza, <em>agenda irregolare?</em></h2>
+    <div class="rows">
+      <div class="row glass"><b class="no">✕</b><div><strong>L'agenda dipende dal passaparola</strong><span>mesi pieni, mesi vuoti</span></div></div>
+      <div class="row glass"><b class="no">✕</b><div><strong>I like arrivano dai colleghi</strong><span>ma pochi messaggi per prenotare</span></div></div>
+      <div class="row glass"><b class="no">✕</b><div><strong>Il profilo non dice come iniziare</strong><span>chi sei, per chi lavori, come si prenota</span></div></div>
+    </div>
+    <p class="lead" style="font-size:42px">Spesso non è la tua competenza: è quello che il profilo comunica <b>nei primi secondi</b>.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="inizia-4" data-set="INIZIA DA QUI" data-n="4">
+  <div class="safe">
+    <div class="kicker">Come lavoriamo</div>
+    <h2 class="h">Quattro pezzi <em>collegati.</em></h2>
+    <div class="rows">
+      <div class="row glass"><b class="grad">1</b><div><strong>Posizionamento</strong><span>a chi ti rivolgi e con quali percorsi</span></div></div>
+      <div class="row glass"><b class="grad">2</b><div><strong>Profilo</strong><span>chi sei e come prenotare, in pochi secondi</span></div></div>
+      <div class="row glass"><b class="grad">3</b><div><strong>Contenuti</strong><span>il tuo metodo, non solo ricette</span></div></div>
+      <div class="row glass"><b class="grad">4</b><div><strong>Percorso di contatto</strong><span>meno passaggi fino alla prenotazione</span></div></div>
+    </div>
+    <p class="lead" style="font-size:34px;margin-top:30px">Quando serve, le campagne Meta. Sempre nel rispetto della comunicazione sanitaria.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="inizia-5" data-set="INIZIA DA QUI" data-n="5">
+  <div class="safe">
+    <div class="kicker">Il primo passo</div>
+    <h2 class="h">Analisi gratuita <em>del tuo profilo.</em></h2>
+    <div class="rows">
+      <div class="row glass"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Cosa vede un paziente</strong><span>nei primi secondi sul tuo profilo</span></div></div>
+      <div class="row glass"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Dove si perde chi vuole prenotare</strong></div></div>
+      <div class="row glass"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>3 interventi prioritari</strong><span>applicabili anche senza di noi</span></div></div>
+    </div>
+    <div class="pills" style="justify-content:center;gap:14px"><span class="pill" style="font-size:32px">Gratuita</span><span class="pill" style="font-size:32px">Senza impegno</span><span class="pill" style="font-size:32px">Risposta in 48 ore</span></div>
+    <div class="spacer"></div>
+    <a class="cta grad">Richiedila dal link <i>↓</i></a>
+  </div>
+</section>
+
+<!-- ======================= CHI SIAMO ======================= -->
+<section class="story center" id="chi-1" data-set="CHI SIAMO" data-n="1">
+  <div class="safe">
+    <div class="kicker">Chi siamo</div>
+    <div class="logo">__LOGO_SVG__</div>
+    <h1 class="h" style="margin-top:70px">Non siamo un'agenzia <em>per tutti.</em></h1>
+    <p class="lead">Marketing solo per nutrizionisti e biologi nutrizionisti.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="chi-2" data-set="CHI SIAMO" data-n="2">
+  <div class="safe">
+    <div class="kicker">Da dove veniamo</div>
+    <h2 class="h">Anni di marketing <em>sul campo.</em></h2>
+    <div class="pills"><span class="pill">Branding</span><span class="pill">Posizionamento</span><span class="pill">Social media</span><span class="pill">Campagne Meta</span></div>
+    <p class="lead">Per <b>e-commerce, attività locali e liberi professionisti</b>.</p>
+    <div class="row glass" style="margin-top:48px;grid-template-columns:1fr;padding:36px 40px"><div><strong style="font-size:48px">Il marketing lo conosciamo anche dal lato di chi investe</strong><span style="font-size:38px;margin-top:14px">e deve far tornare i conti, non solo da quello di chi lo vende.</span></div></div>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="chi-3" data-set="CHI SIAMO" data-n="3">
+  <div class="safe">
+    <div class="kicker">La scelta</div>
+    <h2 class="h">Poi abbiamo scelto <em>un solo settore.</em></h2>
+    <div class="pills"><span class="pill off">E-commerce</span><span class="pill off">Attività locali</span><span class="pill off">Liberi professionisti</span></div>
+    <div style="text-align:center"><span class="big grad">Nutrizionisti e<br>biologi nutrizionisti</span></div>
+    <p class="lead">Conoscere i dubbi dei tuoi pazienti e i limiti della comunicazione sanitaria significa <b>non partire da zero con te</b>.</p>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="chi-4" data-set="CHI SIAMO" data-n="4">
+  <div class="safe">
+    <div class="kicker">Cosa non faremo mai</div>
+    <h2 class="h">Niente <em>promesse facili.</em></h2>
+    <div class="rows">
+      <div class="row glass"><b class="no">✕</b><div><strong>Promesse di risultati</strong><span>clinici o di peso</span></div></div>
+      <div class="row glass"><b class="no">✕</b><div><strong>Numeri sulla bilancia</strong></div></div>
+      <div class="row glass"><b class="no">✕</b><div><strong>"Agenda piena in 30 giorni"</strong></div></div>
+      <div class="row glass" style="border-color:rgb(216 244 106 / 60%)"><b class="grad"><svg><use href="#chk"/></svg></b><div><strong>Il tuo metodo, spiegato bene</strong><span>nel rispetto della comunicazione sanitaria</span></div></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="chi-5" data-set="CHI SIAMO" data-n="5">
+  <div class="safe">
+    <div class="kicker">Dicono di noi</div>
+    <figure class="quote glass">
+      <span class="mk">“</span>
+      <blockquote>Pubblicavo con costanza, ma il mio profilo non raccontava davvero di cosa mi occupo. Con Metodo Nutrizione abbiamo messo ordine: a chi mi rivolgo, come presento i miei percorsi e cosa succede quando una persona mi scrive. <span class="accent">Nessuna promessa facile, solo chiarezza.</span></blockquote>
+      <figcaption><i class="grad">GG</i><div><strong>Dott.ssa Giulia Giari</strong><span>Nutrizionista · Roma</span></div></figcaption>
+    </figure>
+    <h2 class="h s" style="margin-top:48px;font-size:70px">Tu ti occupi delle persone. <em>Noi del sistema che te le fa incontrare.</em></h2>
+    <div class="spacer"></div>
+    <a class="cta grad">Analisi gratuita dal link <i>↓</i></a>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="story" id="faq-1" data-set="FAQ" data-n="1">
+  <div class="safe">
+    <div class="kicker">Domande frequenti</div>
+    <h1 class="h">Le domande che <em>ci fate più spesso.</em></h1>
+    <div class="index tight">
+      <div><b class="grad">?</b>L'analisi è davvero gratuita?</div>
+      <div><b class="grad">?</b>Quanto costa lavorare con voi?</div>
+      <div><b class="grad">?</b>Vi occupate solo dei social?</div>
+      <div><b class="grad">?</b>Devo avere già molti follower?</div>
+      <div><b class="grad">?</b>Ricevo solo in studio, va bene?</div>
+      <div><b class="grad">?</b>Devo comparire nei video?</div>
+      <div><b class="grad">?</b>Cosa fate con i miei dati?</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="foot"><span>Metodo Nutrizione</span><i>Tocca per le risposte →</i></div>
+  </div>
+</section>
+<section class="story" id="faq-2" data-set="FAQ" data-n="2">
+  <div class="safe">
+    <div class="qa glass" style="margin-top:20px"><h3><b class="grad">?</b>L'analisi è davvero gratuita?</h3><p><strong>Sì.</strong> Nessun pagamento, nessun impegno. Ricevi 3 interventi prioritari che puoi applicare anche in autonomia. Se vuoi proseguire ti mandiamo una proposta, altrimenti finisce lì.</p></div>
+    <div class="qa glass"><h3><b class="grad">?</b>Quanto costa lavorare con voi?</h3><p>Dipende da cosa serve davvero al tuo studio. Dopo l'analisi ricevi una <strong>proposta scritta</strong> con attività, costi e tempi. Senza sorprese.</p></div>
+    <div class="spacer"></div>
+    <div class="foot"><span>FAQ · Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="faq-3" data-set="FAQ" data-n="3">
+  <div class="safe">
+    <div class="qa glass" style="margin-top:20px"><h3><b class="grad">?</b>Vi occupate solo dei social?</h3><p><strong>No.</strong> I social sono una parte del lavoro: li colleghiamo a posizionamento, offerta, campagne Meta, landing e gestione delle richieste, in base alle priorità del tuo studio.</p></div>
+    <div class="row glass" style="margin-top:48px"><b class="grad">!</b><div><strong>Le campagne arrivano dopo</strong><span>aver sistemato profilo e percorso di contatto, così il budget non si disperde.</span></div></div>
+    <div class="spacer"></div>
+    <div class="foot"><span>FAQ · Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="faq-4" data-set="FAQ" data-n="4">
+  <div class="safe">
+    <div class="qa glass" style="margin-top:20px"><h3><b class="grad">?</b>Devo avere già molti follower?</h3><p><strong>No.</strong> Lavoriamo sia con chi sta avviando l'attività sia con chi vuole crescere. L'analisi serve proprio a capire da dove partire.</p></div>
+    <div class="qa glass"><h3><b class="grad">?</b>Ricevo solo in studio, va bene?</h3><p><strong>Sì.</strong> In quel caso contenuti e campagne si concentrano sulla tua zona, per raggiungere persone che possono venire in studio.</p></div>
+    <div class="spacer"></div>
+    <div class="foot"><span>FAQ · Metodo Nutrizione</span><i>Tocca per continuare →</i></div>
+  </div>
+</section>
+<section class="story" id="faq-5" data-set="FAQ" data-n="5">
+  <div class="safe">
+    <div class="qa glass" style="margin-top:20px;padding:34px 40px"><h3><b class="grad">?</b>Devo comparire nei video?</h3><p>È consigliato: metterci la faccia aiuta la fiducia. <strong>Ti prepariamo gli script e ti guidiamo</strong>, così registrare diventa semplice.</p></div>
+    <div class="qa glass" style="margin-top:28px;padding:34px 40px"><h3><b class="grad">?</b>Cosa fate con i miei dati?</h3><p>Li usiamo solo per preparare l'analisi e ricontattarti su WhatsApp. <strong>Non li cediamo a terzi.</strong></p></div>
+    <div class="spacer"></div>
+    <a class="cta grad">Richiedi l'analisi dal link <i>↓</i></a>
+  </div>
+</section>
+
+<!-- ======================= COPERTINE EVIDENZA ======================= -->
+<section class="story cover" id="cover-inizia"><div class="ring"></div><div class="ico"><svg viewBox="0 0 100 100" fill="none" stroke="url(#gL)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 18 L74 50 L30 82 Z"/></svg></div></section>
+<section class="story cover" id="cover-chi"><div class="ring"></div><div class="ico"><svg viewBox="0 0 338 351"><use href="#logoSym"/></svg></div></section>
+<section class="story cover" id="cover-faq"><div class="ring"></div><div class="ico"><span class="q">?</span></div></section>
+
+<script>
+const bg = document.getElementById('bg'), fx = document.getElementById('fx');
+document.querySelectorAll('.story').forEach(s => {
+  if (!s.classList.contains('cover')) s.prepend(bg.content.cloneNode(true));
+  s.append(fx.content.cloneNode(true));
+  if (s.dataset.n) {
+    const top = document.createElement('div'); top.className = 'top';
+    top.innerHTML = `<div class="brand"><svg viewBox="0 0 338 351"><use href="#logoSym"/></svg><b>METODO<span>NUTRIZIONE</span></b></div><div class="count">${s.dataset.set} · ${s.dataset.n}/5</div>`;
+    s.querySelector('.safe').prepend(top);
+  }
+});
+window.show = id => { document.querySelectorAll('.story').forEach(s => s.classList.toggle('on', s.id === id)); };
+window.ids = [...document.querySelectorAll('.story')].map(s => s.id);
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>
