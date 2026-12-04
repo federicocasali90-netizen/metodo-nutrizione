@@ -8,6 +8,8 @@ Landing page di **Metodo Nutrizione** (P.IVA 17720281009), agenzia di marketing 
 
 **Chi parla:** sempre l'azienda, al plurale ("noi di Metodo Nutrizione"), rivolta al nutrizionista. Non presentare il sito o il video come una persona che ha fondato l'agenzia e non nominare i soci: sono più di uno.
 
+**Frontman nei video brevi:** ads, reel e video di posizionamento (non la VSL) saranno montati alternando un frontman in camera (maglietta nera), grafiche animate e B-roll AI. Il frontman fa da voce a tutto il video, parla come azienda ("noi"), non si presenta per nome. Piano di ripresa e montaggio: `documenti/reel-frontman.md`; testi da leggere: `documenti/teleprompter.md` (generato dagli script in `video/ads/`).
+
 Email di contatto (non cambiarla): **metodonutrizioneagency@gmail.com**
 
 ## Stato attuale
