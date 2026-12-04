@@ -27,7 +27,7 @@ Opzioni di `render.js`: `--nosubs` (senza sottotitoli), `--workers 3`, `--fps 30
 
 ## Ads (Meta)
 
-Quattro ads nello stile della VSL: tre lead (`lead1-passaparola`, `lead2-tre-secondi`, `lead3-like`) e una traffico (`traffico-quattro-cose`).
+Undici video nello stile della VSL: sette lead (`lead1-passaparola`, `lead2-tre-secondi`, `lead3-like`, `lead4-ricette`, `lead5-passaggi`, `lead6-bio`, `lead7-invisibile`), una traffico (`traffico-quattro-cose`) e tre di posizionamento (`pos1-chi-siamo`, `pos2-metodo`, `pos3-perche-noi`, con chiusura senza pulsante).
 Testi in `ads/<id>.json`, scene in `ads/ads.html` (un solo file, mostra solo la scena dell'ad richiesta). Testi delle inserzioni in `../documenti/ads-meta.md`.
 
 Formati: `9x16` (1080x1920, Reels e Storie) e `4x5` (1080x1350, feed). Il contenuto sta in un riquadro sicuro 1080x1000, lontano dalle zone coperte dall'interfaccia di Instagram.

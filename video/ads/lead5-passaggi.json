@@ -1,0 +1,56 @@
+{
+ "ad": "lead5-passaggi",
+ "timing": {
+  "lead_in": 0.6,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Prova a prenotare una visita da te. Conta i passaggi.",
+     "say": "Prova a prenotare una visita da te. Conta i passaggi."
+    }
+   ]
+  },
+  {
+   "id": "conta",
+   "sentences": [
+    {
+     "text": "Apri il profilo, cerchi il link, il sito, il menu, i contatti, il modulo. E poi aspetti.",
+     "say": "Apri il profilo, cerchi il link, il sito, il menu, i contatti, il modulo. E poi aspetti."
+    }
+   ]
+  },
+  {
+   "id": "perdi",
+   "sentences": [
+    {
+     "text": "Ogni passaggio in più è un punto in cui qualcuno si ferma.",
+     "say": "Ogni passaggio in più è un punto in cui qualcuno si ferma."
+    }
+   ]
+  },
+  {
+   "id": "metodo",
+   "sentences": [
+    {
+     "text": "Noi accorciamo la strada: dal profilo al messaggio, fino alla prenotazione.",
+     "say": "Noi accorciamo la strada: dal profilo al messaggio, fino alla prenotazione."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Inizia dall'analisi gratuita del tuo profilo. Ti scriviamo su WhatsApp entro 48 ore lavorative.",
+     "say": "Inizia dall'analisi gratuita del tuo profilo. Ti scriviamo su uotsapp entro quarantotto ore lavorative."
+    }
+   ]
+  }
+ ]
+}

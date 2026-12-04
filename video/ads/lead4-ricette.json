@@ -1,0 +1,56 @@
+{
+ "ad": "lead4-ricette",
+ "timing": {
+  "lead_in": 0.6,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Smetti di pubblicare solo ricette.",
+     "say": "Smetti di pubblicare solo ricette."
+    }
+   ]
+  },
+  {
+   "id": "perche",
+   "sentences": [
+    {
+     "text": "Le ricette prendono like, ma non dicono a nessuno perché dovrebbe scegliere te.",
+     "say": "Le ricette prendono laik, ma non dicono a nessuno perché dovrebbe scegliere te."
+    }
+   ]
+  },
+  {
+   "id": "cosa",
+   "sentences": [
+    {
+     "text": "Chi prenota vuole capire per chi lavori, come funziona un percorso e come si inizia.",
+     "say": "Chi prenota vuole capire per chi lavori, come funziona un percorso e come si inizia."
+    }
+   ]
+  },
+  {
+   "id": "offerta",
+   "sentences": [
+    {
+     "text": "Con l'analisi gratuita del tuo profilo ti indichiamo cosa manca e da dove partire.",
+     "say": "Con l'analisi gratuita del tuo profilo ti indichiamo cosa manca e da dove partire."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Richiedila qui sotto: ti scriviamo su WhatsApp entro 48 ore lavorative.",
+     "say": "Richiedila qui sotto: ti scriviamo su uotsapp entro quarantotto ore lavorative."
+    }
+   ]
+  }
+ ]
+}

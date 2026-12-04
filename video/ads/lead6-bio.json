@@ -1,0 +1,56 @@
+{
+ "ad": "lead6-bio",
+ "timing": {
+  "lead_in": 0.6,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Nutrizionista. Sana alimentazione. Benessere.",
+     "say": "Nutrizionista. Sana alimentazione. Benessere."
+    }
+   ]
+  },
+  {
+   "id": "uguali",
+   "sentences": [
+    {
+     "text": "Se la tua bio è così, è uguale a quella di mille colleghi.",
+     "say": "Se la tua bio è così, è uguale a quella di mille colleghi."
+    }
+   ]
+  },
+  {
+   "id": "scelta",
+   "sentences": [
+    {
+     "text": "Chi cerca aiuto non sceglie il profilo più generico: sceglie quello che parla del suo problema.",
+     "say": "Chi cerca aiuto non sceglie il profilo più generico: sceglie quello che parla del suo problema."
+    }
+   ]
+  },
+  {
+   "id": "offerta",
+   "sentences": [
+    {
+     "text": "Nell'analisi gratuita guardiamo la tua bio e il tuo profilo con gli occhi di un paziente.",
+     "say": "Nell'analisi gratuita guardiamo la tua bio e il tuo profilo con gli occhi di un paziente."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "sentences": [
+    {
+     "text": "Nessun pagamento, nessun impegno: richiedila qui sotto.",
+     "say": "Nessun pagamento, nessun impegno: richiedila qui sotto."
+    }
+   ]
+  }
+ ]
+}

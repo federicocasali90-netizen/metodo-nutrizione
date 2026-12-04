@@ -1,0 +1,68 @@
+{
+ "ad": "pos2-metodo",
+ "timing": {
+  "lead_in": 0.6,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Pubblicare di più non è una strategia.",
+     "say": "Pubblicare di più non è una strategia."
+    }
+   ]
+  },
+  {
+   "id": "pezzi",
+   "sentences": [
+    {
+     "text": "Servono quattro pezzi che lavorano insieme.",
+     "say": "Servono quattro pezzi che lavorano insieme."
+    }
+   ]
+  },
+  {
+   "id": "passi",
+   "sentences": [
+    {
+     "text": "Posizionamento: a chi ti rivolgi e con quali percorsi.",
+     "say": "Posizionamento: a chi ti rivolgi e con quali percorsi."
+    },
+    {
+     "text": "Profilo: in pochi secondi si capisce chi sei e come prenotare.",
+     "say": "Profilo: in pochi secondi si capisce chi sei e come prenotare."
+    },
+    {
+     "text": "Contenuti: spiegano il tuo metodo, non solo ricette.",
+     "say": "Contenuti: spiegano il tuo metodo, non solo ricette."
+    },
+    {
+     "text": "Percorso di contatto: meno passaggi tra il primo interesse e la prenotazione.",
+     "say": "Percorso di contatto: meno passaggi tra il primo interesse e la prenotazione."
+    }
+   ]
+  },
+  {
+   "id": "manca",
+   "sentences": [
+    {
+     "text": "Se ne manca uno, anche gli altri lavorano a metà.",
+     "say": "Se ne manca uno, anche gli altri lavorano a metà."
+    }
+   ]
+  },
+  {
+   "id": "chi",
+   "sentences": [
+    {
+     "text": "Questo è il metodo di Metodo Nutrizione.",
+     "say": "Questo è il metodo di Metodo Nutrizione."
+    }
+   ]
+  }
+ ]
+}

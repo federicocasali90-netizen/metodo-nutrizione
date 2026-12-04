@@ -1,0 +1,60 @@
+{
+ "ad": "pos1-chi-siamo",
+ "timing": {
+  "lead_in": 0.6,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Non siamo un'agenzia per tutti.",
+     "say": "Non siamo un'agenzia per tutti."
+    }
+   ]
+  },
+  {
+   "id": "prima",
+   "sentences": [
+    {
+     "text": "Per anni abbiamo fatto marketing per e-commerce, attività locali e liberi professionisti.",
+     "say": "Per anni abbiamo fatto marketing per i commerce, attività locali, e liberi professionisti."
+    }
+   ]
+  },
+  {
+   "id": "scelta",
+   "sentences": [
+    {
+     "text": "Poi abbiamo scelto un solo settore: nutrizionisti e biologi nutrizionisti.",
+     "say": "Poi abbiamo scelto un solo settore: nutrizionisti e biologi nutrizionisti."
+    }
+   ]
+  },
+  {
+   "id": "perche",
+   "sentences": [
+    {
+     "text": "Perché comunicare la salute ha regole diverse.",
+     "say": "Perché comunicare la salute ha regole diverse."
+    },
+    {
+     "text": "Niente promesse di risultati, niente numeri sulla bilancia.",
+     "say": "Niente promesse di risultati, niente numeri sulla bilancia."
+    }
+   ]
+  },
+  {
+   "id": "chi",
+   "sentences": [
+    {
+     "text": "Siamo Metodo Nutrizione. Tu ti occupi delle persone, noi del sistema che te le fa incontrare.",
+     "say": "Siamo Metodo Nutrizione. Tu ti occupi delle persone, noi del sistema che te le fa incontrare."
+    }
+   ]
+  }
+ ]
+}

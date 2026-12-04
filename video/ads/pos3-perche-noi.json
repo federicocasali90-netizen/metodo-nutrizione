@@ -1,0 +1,68 @@
+{
+ "ad": "pos3-perche-noi",
+ "timing": {
+  "lead_in": 0.6,
+  "gap_sent": 0.3,
+  "gap_seg": 0.45,
+  "tail": 2.8
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "sentences": [
+    {
+     "text": "Tre cose che non ti diremo mai.",
+     "say": "Tre cose che non ti diremo mai."
+    }
+   ]
+  },
+  {
+   "id": "mai",
+   "sentences": [
+    {
+     "text": "Che ti riempiamo l'agenda in trenta giorni.",
+     "say": "Che ti riempiamo l'agenda in trenta giorni."
+    },
+    {
+     "text": "Che basta un video virale.",
+     "say": "Che basta un video virale."
+    },
+    {
+     "text": "Che devi pubblicare tutti i giorni.",
+     "say": "Che devi pubblicare tutti i giorni."
+    }
+   ]
+  },
+  {
+   "id": "invece",
+   "sentences": [
+    {
+     "text": "Ecco cosa facciamo, invece.",
+     "say": "Ecco cosa facciamo, invece."
+    },
+    {
+     "text": "Lavoriamo solo con nutrizionisti, nel rispetto della comunicazione sanitaria, e partiamo da un'analisi gratuita, con interventi applicabili anche senza di noi.",
+     "say": "Lavoriamo solo con nutrizionisti, nel rispetto della comunicazione sanitaria, e partiamo da un'analisi gratuita, con interventi applicabili anche senza di noi."
+    }
+   ]
+  },
+  {
+   "id": "prova",
+   "sentences": [
+    {
+     "text": "Come con Giulia, nutrizionista a Roma: nessuna promessa facile, solo chiarezza.",
+     "say": "Come con Giulia, nutrizionista a Roma: nessuna promessa facile, solo chiarezza."
+    }
+   ]
+  },
+  {
+   "id": "chi",
+   "sentences": [
+    {
+     "text": "Metodo Nutrizione. Marketing solo per nutrizionisti.",
+     "say": "Metodo Nutrizione. Marketing solo per nutrizionisti."
+    }
+   ]
+  }
+ ]
+}
