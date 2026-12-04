@@ -1,6 +1,6 @@
 # Storie in evidenza Instagram
 
-15 storie (1080x1920) in tre gruppi da 5: **Inizia da qui**, **Chi siamo**, **FAQ**, più le 3 copertine per le storie in evidenza.
+15 storie (1080x1920) in tre gruppi da 5: **Inizia da qui**, **Chi siamo**, **FAQ**.
 Testi presi dal sito (FAQ, Chi siamo, offerta), voce aziendale "noi".
 
 ```bash
