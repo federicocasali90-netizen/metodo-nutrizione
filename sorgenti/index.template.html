@@ -150,9 +150,10 @@ html[data-tone="4"] .bg{background-color:#0C4635}
 .micro{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:.88rem;font-weight:600;color:var(--muted)}
 .micro span{display:inline-flex;align-items:center;gap:8px}
 .micro svg{width:16px;height:16px;stroke:var(--lime)}
-.hero-fallback{display:none}
+.hero-fallback{display:none;pointer-events:none;transition:opacity .7s ease}
+html.gl-ready .hero-fallback{opacity:0}
 .sub-short{display:none}
-html.no-gl .hero-fallback{display:block;position:absolute;right:4%;top:50%;width:min(36vw,440px);transform:translateY(-50%);filter:drop-shadow(0 0 60px rgb(127 242 198 / 35%))}
+html.no-gl .hero-fallback,html:not(.gl-ready) .hero-fallback{display:block;position:absolute;right:4%;top:50%;width:min(36vw,440px);transform:translateY(-50%);filter:drop-shadow(0 0 60px rgb(127 242 198 / 35%))}
 .scroll-cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:1.5px solid var(--line);border-radius:14px;display:none}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--lime);animation:cue 2s var(--ease) infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
@@ -346,7 +347,8 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
   .play{width:66px;height:66px}
   .video-inner strong{font-size:1.1rem}
   .site-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-  html.no-gl .hero-fallback{position:absolute;right:auto;left:50%;top:120px;width:52vw;transform:translateX(-50%)}
+  /* logo piatto nello stesso spazio del logo 3D, tra la barra e il titolo */
+  html.no-gl .hero-fallback,html:not(.gl-ready) .hero-fallback{position:absolute;right:auto;left:50%;top:calc(120px + (46svh - 120px) * .15);width:auto;height:min(200px,calc((46svh - 120px) * .72));aspect-ratio:338/351;transform:translateX(-50%)}
   /* hero compatto: il pulsante principale entra nella prima schermata */
   .hero{padding-block:112px 32px}
   .hero-copy{margin-top:max(140px,calc(46svh - 112px))}
@@ -884,11 +886,10 @@ __CONSENSO__
 })();
 </script>
 
-<script>__THREE__</script>
 
 <script>
 /* ===== Logo 3D: le foglie del marchio estruse in WebGL ===== */
-(() => {
+window.mnAvviaLogo3D = () => {
   'use strict';
   const root = document.documentElement;
   const canvas = document.getElementById('gl');
@@ -1048,6 +1049,35 @@ __CONSENSO__
       if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     });
   }
+};
+
+/* ===== Caricamento del 3D dopo la pagina =====
+   three.js (circa 500 KB) arriva solo quando la pagina è già pronta: prima si vede il logo piatto,
+   poi il logo 3D compare con una dissolvenza. Su telefono si aspetta il primo tocco/scroll
+   oppure 4 secondi, così la pagina risponde subito. */
+(() => {
+  const root = document.documentElement;
+  if (!window.WebGLRenderingContext) { root.classList.add('no-gl'); return; }
+  let started = false;
+  const go = () => {
+    if (started) return;
+    started = true;
+    const s = document.createElement('script');
+    s.src = '__THREE_SRC__';
+    s.async = true;
+    s.onload = () => window.mnAvviaLogo3D();
+    s.onerror = () => root.classList.add('no-gl');
+    document.head.appendChild(s);
+  };
+  const idle = cb => ('requestIdleCallback' in window) ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 200);
+  const later = () => idle(go);
+  const mobile = matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+  const onLoad = () => {
+    if (!mobile) return later();
+    setTimeout(later, 4000);
+    ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(e => addEventListener(e, later, { once: true, passive: true }));
+  };
+  if (document.readyState === 'complete') onLoad(); else addEventListener('load', onLoad, { once: true });
 })();
 </script>
 </body>

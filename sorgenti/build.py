@@ -22,7 +22,6 @@ SUBS = {
     "__DMSERIF_I__": "dmserif_italic.txt",  # font DM Serif corsivo (woff2 base64)
     "__LOGO_PATHS__": "logo_paths.txt",     # logo vettoriale (path SVG)
     "__LEAVES__": "leaves_data.json",       # forme delle foglie per il logo 3D
-    "__THREE__": "three.min.js",            # three.js r160
 }
 PAGES = {"index.template.html": "index.html", "privacy.template.html": "privacy.html", "grazie.template.html": "grazie.html"}
 STATIC = ["apple-touch-icon.png", "favicon-32.png", "og-image.jpg"]  # copiati così come sono in sito/
@@ -65,7 +64,15 @@ def favicon():
             '<g transform="translate(10.5 9.2) scale(0.1272)">' + paths + '</g></svg>\n')
 
 
-extra = {"__ICONE__": ICONE, "__SOCIAL__": social(), "__CONSENSO__": consenso()}
+# three.js ridotto per il logo 3D: file esterno caricato dopo la pagina, con l'impronta
+# nel nome così il browser può tenerlo in memoria a lungo (vedi netlify.toml).
+_three = (ASSET / "three-logo.min.js").read_bytes()
+THREE_FILE = "three-logo." + hashlib.sha256(_three).hexdigest()[:10] + ".min.js"
+for vecchio in OUT.glob("three-logo.*.min.js"):
+    vecchio.unlink()
+(OUT / THREE_FILE).write_bytes(_three)
+
+extra = {"__ICONE__": ICONE, "__SOCIAL__": social(), "__CONSENSO__": consenso(), "__THREE_SRC__": THREE_FILE}
 
 for src, dst in PAGES.items():
     html = (ROOT / src).read_text(encoding="utf-8")

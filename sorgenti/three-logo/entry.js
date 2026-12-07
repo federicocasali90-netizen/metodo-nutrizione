@@ -1,0 +1,2 @@
+import { ACESFilmicToneMapping, Color, DirectionalLight, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PMREMGenerator, PerspectiveCamera, PlaneGeometry, PointLight, SRGBColorSpace, Scene, Shape, Vector3, WebGLRenderer } from 'three';
+window.THREE = { ACESFilmicToneMapping, Color, DirectionalLight, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PMREMGenerator, PerspectiveCamera, PlaneGeometry, PointLight, SRGBColorSpace, Scene, Shape, Vector3, WebGLRenderer };
