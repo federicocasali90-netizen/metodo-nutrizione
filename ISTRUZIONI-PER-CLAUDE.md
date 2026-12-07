@@ -19,7 +19,7 @@ Email di contatto (non cambiarla): **metodonutrizioneagency@gmail.com**
 La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll orizzontale e nessun errore in console.
 
 - **Stile:** tema scuro (#050D0B) con smeraldo (#0E8F6A), menta (#7FF2C6) e lime (#D8F46A). Font Manrope, più DM Serif corsivo per le parole in evidenza nei titoli.
-- **Logo 3D:** il logo vero (una N fatta di 4 foglie, vettorializzato dal JPEG originale) è estruso in WebGL con three.js r160 incorporato. Cambia posizione per sezione tramite gli attributi `data-pose` (pose desktop nell'oggetto `D`, mobile nell'oggetto `M`). Sotto i 1000 px, nell'hero, scorre insieme al testo.
+- **Logo 3D:** il logo vero (una N fatta di 4 foglie, vettorializzato dal JPEG originale) è estruso in WebGL con three.js r160 (versione ridotta, file esterno caricato dopo la pagina: su telefono al primo tocco/scroll o dopo 4 s; prima si vede il logo SVG piatto). Cambia posizione per sezione tramite gli attributi `data-pose` (pose desktop nell'oggetto `D`, mobile nell'oggetto `M`). Sotto i 1000 px, nell'hero, scorre insieme al testo.
 - **Hero su telefono:** compatto (sottotitolo breve `.sub-short`, logo 3D più piccolo) perché il pulsante principale si veda nella prima schermata, anche a 375×667.
 - **Ordine delle sezioni (non cambiarlo):** hero, fascia garanzie, video (ora nascosta con `hidden` finché non c'è il video), problemi, cosa facciamo, come funziona, analisi gratuita, per chi è, testimonianza, chi c'è dietro, FAQ, modulo, footer.
 - **Barra di navigazione:**
@@ -56,7 +56,7 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 ## Come si modifica
 
 1. Modifica solo i file in `sorgenti/*.template.html`. I file in `sito/` vengono generati.
-2. Esegui `python3 sorgenti/build.py`. Il build sostituisce nei template i segnaposto `__MANROPE__`, `__DMSERIF_I__`, `__LOGO_PATHS__`, `__LEAVES__` e `__THREE__` con i file in `sorgenti/asset/`, e `__ICONE__`, `__SOCIAL__` e `__CONSENSO__` in base alle impostazioni. Genera anche `sito/favicon.svg` dal logo e copia icone e immagine di anteprima (`og-image.jpg`, 1200×630).
+2. Esegui `python3 sorgenti/build.py`. Il build sostituisce nei template i segnaposto `__MANROPE__`, `__DMSERIF_I__`, `__LOGO_PATHS__`, `__LEAVES__` con i file in `sorgenti/asset/`, e `__THREE_SRC__` con il nome del file three.js ridotto (`sito/three-logo.<impronta>.min.js`, caricato dopo la pagina: vedi `sorgenti/three-logo/README.md`), e `__ICONE__`, `__SOCIAL__` e `__CONSENSO__` in base alle impostazioni. Genera anche `sito/favicon.svg` dal logo e copia icone e immagine di anteprima (`og-image.jpg`, 1200×630).
 3. Controlla la pagina in un server locale, per esempio `python3 -m http.server` dentro `sito/`, a 375 px e su desktop.
 
 ## Prima pubblicazione: GitHub + Netlify
