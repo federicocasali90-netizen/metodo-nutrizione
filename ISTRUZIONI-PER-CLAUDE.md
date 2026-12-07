@@ -66,12 +66,19 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 3. Su Netlify: **Add new site → Import an existing project → GitHub** e scegli il repository. Lascia vuoto il comando di build; la cartella `sito` è già impostata in `netlify.toml`.
 4. Dopo il deploy, apri il sito pubblicato e fai un invio di prova del modulo. Conferma poi l'email di attivazione di FormSubmit.
 
+## Stato di Netlify (dicembre 2026)
+
+- Il piano gratuito di Netlify consuma crediti a ogni deploy di produzione. A dicembre 2026 i crediti sono finiti e Netlify ha **messo in pausa i deploy di produzione** fino al nuovo ciclo di fatturazione o a un upgrade del team. Il sito resta online con l'ultima versione pubblicata.
+- Finché la pausa dura, il controllo di manutenzione segnalerà che la versione online non è l'ultima: è previsto. Non fare push o commit di prova per "sistemarlo" e non cambiare impostazioni. Basta riportarlo nel report.
+- Quando i deploy ripartono (push su `main` o "Trigger deploy" su Netlify), un solo deploy pubblica tutto quello che è in attesa: logo 3D caricato dopo la pagina (prestazioni da telefono), Pixel di Meta, registrazione di Netlify Forms.
+- Per risparmiare crediti, raggruppa le modifiche in un solo push che tocca `sito/`. I push che non toccano `sito/` non generano deploy (regola `ignore` in `netlify.toml`).
+
 ## Cose ancora da fare
 
 - [x] **Testimonianza di Giulia Giari** (@giuliagiari_nutrizione, nutrizionista a Roma): approvata. Non aggiungere numeri o risultati e non usare la sua foto senza il suo permesso (ora c'è l'avatar "GG").
 - [ ] **Video di presentazione:** al momento è un segnaposto. La VSL da 90 secondi si genera nella cartella `video/` (vedi `video/README.md`); lo script è anche in `documenti/script-vsl.md`. La voce attuale è provvisoria: il cliente manderà la sua registrazione. Il video finale va inserito al posto del blocco `.video-inner`, con un `<iframe>` o un `<video>`.
 - [x] **Privacy:** sede inserita (Via Portuense 447, Roma). La bozza va comunque fatta rivedere a un consulente.
-- [ ] **Pixel di Meta:** manca l'ID. Inseriscilo in `META_PIXEL_ID` e rilancia il build.
+- [x] **Pixel di Meta:** attivo con ID `1161545629623756` (in `META_PIXEL_ID`). Dopo la pubblicazione va verificato in Meta Events Manager → Test eventi.
 - [x] **Anteprima social:** attiva con `SITE_URL = "https://metodo-nutrizione.netlify.app"`. Con il dominio personalizzato va aggiornato `SITE_URL` e rilanciato il build.
 - [ ] **Alias FormSubmit** da inserire dopo l'attivazione (vedi sopra).
 - [ ] **Dominio personalizzato**, previsto più avanti: si imposta su Netlify e il modulo funziona già.

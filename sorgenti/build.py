@@ -12,7 +12,7 @@ import shutil
 # Se è vuoto, i tag og:url, og:image e canonical non vengono inseriti.
 SITE_URL = "https://metodo-nutrizione.netlify.app"
 # ID del Pixel di Meta (solo cifre). Se è vuoto, banner cookie e Pixel non vengono inseriti.
-META_PIXEL_ID = ""
+META_PIXEL_ID = "1161545629623756"
 
 ROOT = Path(__file__).resolve().parent
 ASSET = ROOT / "asset"

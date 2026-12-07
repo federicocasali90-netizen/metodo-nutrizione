@@ -2,7 +2,7 @@
 <html lang="it" data-tone="0">
 <head>
 <meta charset="utf-8">
-<meta name="mn-build" content="60d6dc9a0352">
+<meta name="mn-build" content="4c4fa559dc3d">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Metodo Nutrizione · Marketing per nutrizionisti e biologi nutrizionisti</title>
 <meta name="description" content="Marketing solo per nutrizionisti e biologi nutrizionisti: profilo, contenuti, campagne Meta e percorso di contatto in un unico sistema. Richiedi l'analisi gratuita del tuo profilo, senza impegno.">
@@ -717,6 +717,70 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
   </div>
 </footer>
 
+<!-- Banner cookie + Pixel di Meta. Inserito dal build solo se META_PIXEL_ID è impostato in build.py.
+     Il Pixel si carica solo dopo "Accetta". "Rifiuta" e la X non installano nulla. La scelta dura 6 mesi. -->
+<style>
+.ck{position:fixed;z-index:90;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;padding:20px 20px 18px;border-radius:22px;background:rgb(8 22 18 / 97%);border:1px solid rgb(127 242 198 / 28%);box-shadow:0 24px 60px -16px rgb(0 0 0 / 85%);color:#EEF6F1;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem;font-weight:500;line-height:1.55;text-align:left}
+.ck[hidden]{display:none}
+.ck-title{margin:0 40px 6px 0;font-size:1rem;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:#EEF6F1}
+.ck p{margin:0;max-width:none;color:#C3D3CB}
+.ck a{color:#EEF6F1;font-weight:700;text-underline-offset:3px}
+.ck-x{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#C3D3CB;font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+.ck-x:hover{background:rgb(255 255 255 / 8%);color:#EEF6F1}
+.ck-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ck-btn{min-height:48px;padding:10px 16px;border:0;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;color:#06130F}
+.ck-btn.no{background:#EEF6F1}
+.ck-btn.si{background:#D8F46A}
+.ck :focus-visible{outline:2px solid #D8F46A;outline-offset:3px}
+.cookie-prefs{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+html.ck-open .sticky-cta{opacity:0;pointer-events:none}
+</style>
+<div class="ck" id="ck" role="region" aria-labelledby="ck-title" hidden>
+  <p class="ck-title" id="ck-title">Cookie</p>
+  <p>Usiamo cookie tecnici e, solo se accetti, il Pixel di Meta per misurare le visite arrivate dalle nostre campagne e mostrare i nostri annunci a chi ha visitato il sito. <a href="privacy.html#cookie">Informativa</a></p>
+  <div class="ck-actions">
+    <button type="button" class="ck-btn no" data-ck="no">Rifiuta</button>
+    <button type="button" class="ck-btn si" data-ck="si">Accetta</button>
+  </div>
+  <button type="button" class="ck-x" data-ck="no" aria-label="Chiudi e rifiuta i cookie di marketing">×</button>
+</div>
+<script>
+(() => {
+  'use strict';
+  const ID = '1161545629623756';
+  const KEY = 'mn-consenso';
+  const DURATA = 182 * 864e5; /* 6 mesi */
+  const root = document.documentElement;
+  const box = document.getElementById('ck');
+
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && Date.now() - v.t < DURATA ? v.s : null; } catch (e) { return null; } };
+  const save = s => { try { localStorage.setItem(KEY, JSON.stringify({ s, t: Date.now() })); } catch (e) {} };
+
+  let loaded = false;
+  const load = () => {
+    if (loaded) { window.fbq('consent', 'grant'); return; }
+    loaded = true;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', ID);
+    window.fbq('track', 'PageView');
+    /* evento della pagina (Lead su grazie.html), una sola volta per sessione */
+    const ev = window.MN_EVENTO;
+    if (ev) { let done = false; try { done = sessionStorage.getItem('mn-' + ev) === '1'; sessionStorage.setItem('mn-' + ev, '1'); } catch (e) {} if (!done) window.fbq('track', ev); }
+  };
+
+  const show = on => { box.hidden = !on; root.classList.toggle('ck-open', on); };
+  const choose = s => {
+    save(s); show(false);
+    if (s === 'si') load(); else if (loaded) window.fbq('consent', 'revoke');
+  };
+  box.querySelectorAll('[data-ck]').forEach(b => b.addEventListener('click', () => choose(b.dataset.ck)));
+  document.querySelectorAll('.cookie-prefs').forEach(b => { b.hidden = false; b.addEventListener('click', () => { show(true); box.querySelector('.ck-btn').focus(); }); });
+  document.querySelectorAll('.cookie-prefs-alt').forEach(el => { el.hidden = true; });
+
+  const s = read();
+  if (s === 'si') load(); else if (s === null) show(true);
+})();
+</script>
 
 
 <script>
