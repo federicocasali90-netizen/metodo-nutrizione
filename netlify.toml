@@ -1,6 +1,10 @@
 # Netlify pubblica solo la cartella "sito": nessun comando di build.
 [build]
   publish = "sito"
+  # Pubblica solo se è cambiata la cartella sito/: ogni deploy consuma crediti Netlify,
+  # quindi i commit di documenti, video, storie e report di manutenzione non ripubblicano.
+  # (Se cambi solo questo file, ad es. gli header, il deploy va avviato a mano da Netlify.)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sito/"
 
 [[headers]]
   for = "/*"
