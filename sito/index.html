@@ -2,6 +2,7 @@
 <html lang="it" data-tone="0">
 <head>
 <meta charset="utf-8">
+<meta name="mn-build" content="b5eab733a243">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Metodo Nutrizione · Marketing per nutrizionisti e biologi nutrizionisti</title>
 <meta name="description" content="Marketing solo per nutrizionisti e biologi nutrizionisti: profilo, contenuti, campagne Meta e percorso di contatto in un unico sistema. Richiedi l'analisi gratuita del tuo profilo, senza impegno.">
@@ -319,6 +320,9 @@ details[open] .plus::after{transform:rotate(0)}
 .form-trust{display:grid;gap:9px;margin-top:20px;padding:16px 18px;border-radius:var(--r-md);background:rgb(127 242 198 / 7%);border:1px solid rgb(127 242 198 / 18%)}
 .form-trust li{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:650;color:var(--text)}
 .form-trust svg{width:18px;height:18px;flex:none;stroke:var(--mint)}
+.form-fail{margin:0 0 18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,170,140,.45);background:rgba(255,120,90,.08);font-size:.92rem;line-height:1.55;color:var(--text)}
+.form-fail p{margin:0 0 8px}.form-fail a{color:var(--text);font-weight:700}
+.form-copy{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#B9F27A;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 noscript a{text-decoration:underline}
 
@@ -662,7 +666,8 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
         <div class="form-top"><p class="kicker" style="margin:0">Analisi gratuita</p><span class="badge">Senza impegno</span></div>
         <p class="form-title">Richiedi la tua analisi</p>
         <p class="form-sub">Bastano 2 minuti. I campi con * sono obbligatori.</p>
-        <form id="analysis-form" action="https://formsubmit.co/metodonutrizioneagency@gmail.com" method="POST">
+        <form id="analysis-form" name="analisi-gratuita" action="https://formsubmit.co/metodonutrizioneagency@gmail.com" method="POST" data-netlify="true" netlify-honeypot="_honey">
+          <input type="hidden" name="form-name" value="analisi-gratuita">
           <fieldset id="request-fields" disabled>
           <div class="field-row"><div class="field"><label for="name">Nome e cognome <span>*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Come ti chiami?"></div><div class="field"><label for="phone">WhatsApp <span>*</span></label><input id="phone" name="whatsapp" type="tel" autocomplete="tel" required maxlength="35" placeholder="+39 333 123 4567" aria-describedby="phone-hint"><span class="hint" id="phone-hint">Ti scriviamo qui per l'analisi.</span></div></div>
           <div class="field-row"><div class="field"><label for="instagram">Profilo Instagram <span>*</span></label><input id="instagram" name="instagram" required maxlength="120" placeholder="@tuoprofilo" autocapitalize="none" spellcheck="false" aria-describedby="instagram-hint"><span class="hint" id="instagram-hint">Ci serve per preparare l'analisi.</span></div><div class="field"><label for="work-mode">Come lavori?</label><select id="work-mode" name="modalita"><option value="">Seleziona</option><option>In studio</option><option>Online</option><option>In studio e online</option><option>Sto iniziando</option></select></div></div>
@@ -675,6 +680,10 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
           <input type="hidden" name="_captcha" value="false">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
           <button class="btn btn-block form-submit" type="submit"><span class="label">Richiedi l'analisi gratuita</span> <span class="arrow" aria-hidden="true">→</span></button>
+          <div class="form-fail" id="form-fail" role="alert" hidden>
+            <p><strong>Non siamo riusciti a inviare la richiesta.</strong> È un problema temporaneo del servizio di invio, non dei tuoi dati. Riprova tra qualche minuto oppure mandaci i tuoi dati a <a href="mailto:metodonutrizioneagency@gmail.com">metodonutrizioneagency@gmail.com</a>.</p>
+            <button type="button" class="text-link form-copy">Copia i tuoi dati</button>
+          </div>
           <ul class="form-trust">
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Risposta entro 48 ore lavorative</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Nessun pagamento richiesto</li>
@@ -747,7 +756,11 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
     toned.forEach(el => el !== root && tio.observe(el));
   }
 
-  /* Form: validazione invariata, invio a FormSubmit con redirect a grazie.html */
+  /* Form: invio doppio e sicuro.
+     1) Netlify Forms: la richiesta resta salvata nel pannello Netlify (sezione Forms).
+     2) FormSubmit: manda l'email a metodonutrizioneagency@gmail.com.
+     Basta che uno dei due risponda per andare a grazie.html. Se falliscono entrambi
+     (es. servizio giù) il visitatore vede un messaggio con l'email e può copiare i dati. */
   const form = document.querySelector('#analysis-form');
   document.querySelector('#request-fields').disabled = false;
   /* redirect e riferimento calcolati sul dominio reale (Netlify o dominio personalizzato) */
@@ -755,6 +768,36 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
     form.elements._next.value = location.origin + '/grazie.html';
     form.elements._url.value = location.origin + '/';
   }
+  const fail = document.querySelector('#form-fail');
+  const btn = form.querySelector('.form-submit');
+  const btnLabel = btn.querySelector('.label').textContent;
+  const withTimeout = (url, opts, ms = 12000) => {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(t));
+  };
+  const toNetlify = fd => {
+    const body = new URLSearchParams();
+    for (const [k, v] of fd) if (!['_subject', '_template', '_next', '_url', '_captcha'].includes(k)) body.append(k, v);
+    return withTimeout('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+      .then(r => { if (!r.ok) throw new Error('netlify ' + r.status); return true; });
+  };
+  const toFormSubmit = fd => {
+    const data = {};
+    for (const [k, v] of fd) if (k !== 'form-name') data[k] = v;
+    return withTimeout(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+    }).then(r => r.json()).then(j => { if (String(j.success) !== 'true') throw new Error('formsubmit'); return true; });
+  };
+  const summary = () => ['Richiesta analisi gratuita — Metodo Nutrizione',
+    'Nome: ' + form.elements.name.value, 'WhatsApp: ' + form.elements.whatsapp.value,
+    'Instagram: ' + form.elements.instagram.value, 'Come lavoro: ' + (form.elements.modalita.value || '-'),
+    'Note: ' + (form.elements.note.value || '-')].join('\n');
+  form.querySelector('.form-copy').addEventListener('click', e => {
+    const done = () => { e.target.textContent = 'Dati copiati ✓'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(summary()).then(done, () => prompt('Copia i tuoi dati:', summary()));
+    else prompt('Copia i tuoi dati:', summary());
+  });
   form.addEventListener('submit', event => {
     const name = form.elements.name.value.trim();
     const phone = form.elements.whatsapp.value.trim();
@@ -777,10 +820,24 @@ html.motion .card.reveal.is-visible.is-tilting{transition:transform .15s linear}
     form.elements.name.value = name;
     form.elements.whatsapp.value = phone;
     form.elements.note.value = form.elements.note.value.trim();
-    const btn = form.querySelector('.form-submit');
+    if (!window.fetch || !window.AbortController) return; // browser molto vecchi: invio classico a FormSubmit
+    event.preventDefault();
+    if (btn.getAttribute('aria-disabled') === 'true') return;
     btn.setAttribute('aria-disabled', 'true');
     btn.style.pointerEvents = 'none';
     btn.querySelector('.label').textContent = 'Invio in corso…';
+    fail.hidden = true;
+    const fd = new FormData(form);
+    const ok = Promise.allSettled([toNetlify(fd), toFormSubmit(fd)])
+      .then(rs => rs.some(r => r.status === 'fulfilled'));
+    ok.then(sent => {
+      if (sent) { location.href = '/grazie.html'; return; }
+      btn.removeAttribute('aria-disabled');
+      btn.style.pointerEvents = '';
+      btn.querySelector('.label').textContent = btnLabel;
+      fail.hidden = false;
+      fail.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
   });
 
   /* CTA fissa su mobile */

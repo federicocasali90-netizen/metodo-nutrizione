@@ -12,6 +12,8 @@ Landing page di **Metodo Nutrizione** (P.IVA 17720281009), agenzia di marketing 
 
 Email di contatto (non cambiarla): **metodonutrizioneagency@gmail.com**
 
+**Manutenzione periodica:** `python3 manutenzione/controllo.py` (vedi `manutenzione/README.md`).
+
 ## Stato attuale
 
 La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll orizzontale e nessun errore in console.
@@ -28,7 +30,10 @@ La pagina è completa e testata nel browser a 375, 841 e 1440 px: nessuno scroll
 
 ## Il modulo: NON modificarne il funzionamento senza che il cliente lo chieda
 
-- Invio con **FormSubmit**: `action="https://formsubmit.co/metodonutrizioneagency@gmail.com" method="POST"`.
+- **Invio doppio (da dicembre 2026, dopo un guasto di FormSubmit):** il JS invia la richiesta in parallelo a
+  1. **Netlify Forms** (POST a `/`, modulo `analisi-gratuita`): resta salvata nel pannello Netlify, sezione Forms. Serve "Form detection" attiva sul sito Netlify; senza, Netlify risponde 404 e conta solo FormSubmit;
+  2. **FormSubmit** (endpoint `/ajax/`): manda l'email a metodonutrizioneagency@gmail.com.
+  Basta che uno dei due risponda per andare a `grazie.html`. Se falliscono entrambi compare il box `#form-fail` con l'email e il pulsante "Copia i tuoi dati". Senza `fetch` resta l'invio classico a FormSubmit (`action` del form).
 - Campi:
   - `name`, `whatsapp`, `instagram`, `modalita`, `note`, `consenso_privacy`;
   - niente campo email, per scelta del cliente: il contatto avviene solo su WhatsApp. L'email dell'agenzia resta visibile nella pagina solo come recapito.

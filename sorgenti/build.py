@@ -4,6 +4,7 @@ Uso (dalla cartella principale del progetto):  python3 sorgenti/build.py
 Modifica sempre i file *.template.html, mai direttamente quelli in sito/.
 """
 from pathlib import Path
+import hashlib
 import shutil
 
 # ===== Impostazioni =====
@@ -73,8 +74,12 @@ for src, dst in PAGES.items():
     for token, file in SUBS.items():
         if token in html:
             html = html.replace(token, (ASSET / file).read_text(encoding="utf-8"))
+    # Impronta della versione: la manutenzione la confronta con il sito online
+    # (Netlify modifica un po' l'HTML pubblicato, quindi non si confrontano i byte).
+    impronta = hashlib.sha256(html.encode("utf-8")).hexdigest()[:12]
+    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="mn-build" content="{impronta}">', 1)
     (OUT / dst).write_text(html, encoding="utf-8")
-    print("creato sito/" + dst)
+    print("creato sito/" + dst, "· versione", impronta)
 
 (OUT / "favicon.svg").write_text(favicon(), encoding="utf-8")
 print("creato sito/favicon.svg")
