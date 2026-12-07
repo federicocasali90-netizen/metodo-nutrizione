@@ -183,7 +183,7 @@ def controllo_online():
         locale = re.search(rb'name="mn-build" content="([0-9a-f]+)"', (SITO / pagina).read_bytes())
         online = re.search(rb'name="mn-build" content="([0-9a-f]+)"', body)
         if locale and (not online or online.group(1) != locale.group(1)):
-            esito("PROBLEMA", "Online", f"{pagina}: il sito online NON è l'ultima versione del repository (deploy fallito o in corso).")
+            esito("PROBLEMA", "Online", f"{pagina}: il sito online NON è l'ultima versione del repository (deploy fallito, in corso o in pausa per i crediti Netlify: vedi ISTRUZIONI).")
         elif locale:
             esito("OK", "Online", f"{pagina} online risponde in {secs:.2f} s ed è l'ultima versione.")
     code, _, _, _ = curl(LIVE + "/og-image.jpg", "-o", os.devnull)
